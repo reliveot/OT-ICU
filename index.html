@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115年度職能治療繼續教育課程｜ICU 職能治療複習系統</title>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#4B3621',
+            inkLight: '#6E563E',
+            tealMain: '#1F6E75',
+            tealAccent: '#2A8C94',
+            sage: '#E8F3F1',
+            amberAlert: '#D97706',
+            amberBg: '#FEF3C7',
+            redAlert: '#DC2626',
+            redBg: '#FEE2E2',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #4B3621;
+      font-family: "Noto Sans TC", Inter, system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8BDB0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1F6E75;
+    }
+    .search-highlight {
+      animation: pulseHighlight 2s ease-out;
+    }
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 4px rgba(42, 140, 148, 0.5); background-color: #FEF3C7; }
+      100% { box-shadow: 0 0 0 0 rgba(42, 140, 148, 0); }
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-sage selection:text-tealMain">
+
+  <!-- ==================== Mobile Top Header ==================== -->
+  <header class="lg:hidden sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-[#E6DFD5] px-4 py-3 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-tealMain text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+        OT
+      </div>
+      <div class="truncate">
+        <div class="text-sm font-bold text-ink truncate">ICU 職能治療複習系統</div>
+        <div class="text-xs text-inkLight truncate">陳怡倩 職能治療師 (TYGH)</div>
+      </div>
+    </div>
+    <button id="mobileMenuBtn" type="button" aria-label="開啟選單" class="p-2.5 rounded-xl bg-sage text-tealMain hover:bg-tealMain hover:text-white transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- ==================== Mobile Drawer Backdrop ==================== -->
+  <div id="mobileBackdrop" class="fixed inset-0 bg-ink/40 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- ==================== Sidebar Navigation ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#F5F2EC] border-r border-[#E6DFD5] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-xl lg:shadow-none">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-[#E6DFD5] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tealMain to-tealAccent text-white flex items-center justify-center font-bold text-base shadow-sm">
+            ICU
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-ink leading-tight">ICU 職能治療複習</h1>
+            <p class="text-xs text-inkLight mt-0.5">115年度繼續教育課程</p>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" type="button" class="lg:hidden p-2 rounded-lg text-inkLight hover:bg-[#E6DFD5]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Global Search -->
+      <div class="p-4 border-b border-[#E6DFD5] relative">
+        <label for="globalSearch" class="sr-only">全站搜尋關鍵字</label>
+        <div class="relative">
+          <svg class="w-4 h-4 text-inkLight absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+          </svg>
+          <input id="globalSearch" type="text" placeholder="搜尋關鍵字 (如 RASS, 譫妄, EVD)..." class="w-full pl-9 pr-8 py-2 text-sm bg-paper border border-[#DDD4C8] rounded-xl focus:outline-none focus:ring-2 focus:ring-tealAccent focus:border-tealMain placeholder:text-inkLight/60" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-inkLight hover:text-ink text-xs font-bold px-1">✕</button>
+        </div>
+        <!-- Search Results Dropdown -->
+        <div id="searchResults" class="hidden absolute left-4 right-4 top-[62px] bg-white border border-[#DDD4C8] rounded-xl shadow-lg max-h-72 overflow-y-auto z-50 divide-y divide-[#F0EAE1]"></div>
+      </div>
+
+      <!-- Review Progress Bar -->
+      <div class="px-4 py-3 border-b border-[#E6DFD5] bg-sage/50">
+        <div class="flex items-center justify-between text-xs font-semibold text-tealMain mb-1.5">
+          <span>整體複習進度</span>
+          <span id="progressText">0 / 6 章 (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-tealMain/15">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-tealMain to-tealAccent rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Navigation List -->
+      <nav id="navList" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Populated / handled by JS -->
+        <button data-tab="home" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-tealMain/10 text-tealMain flex items-center justify-center text-xs font-bold">總</span>
+            <span>課程總覽</span>
+          </span>
+        </button>
+
+        <div class="pt-2 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-inkLight/70">核心講義章節</div>
+
+        <button data-tab="ch1" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg bg-tealMain/10 text-tealMain flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            <span class="truncate">ICU 職能治療概論</span>
+          </span>
+          <span class="chapter-badge hidden text-xs text-tealMain font-bold shrink-0" data-badge="ch1">✓</span>
+        </button>
+
+        <button data-tab="ch2" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg bg-tealMain/10 text-tealMain flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            <span class="truncate">病人評估與臨床決策</span>
+          </span>
+          <span class="chapter-badge hidden text-xs text-tealMain font-bold shrink-0" data-badge="ch2">✓</span>
+        </button>
+
+        <button data-tab="ch3" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg bg-tealMain/10 text-tealMain flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            <span class="truncate">譫妄評估與認知復健</span>
+          </span>
+          <span class="chapter-badge hidden text-xs text-tealMain font-bold shrink-0" data-badge="ch3">✓</span>
+        </button>
+
+        <button data-tab="ch4" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg bg-tealMain/10 text-tealMain flex items-center justify-center text-xs font-bold shrink-0">4</span>
+            <span class="truncate">早期復健與職能介入</span>
+          </span>
+          <span class="chapter-badge hidden text-xs text-tealMain font-bold shrink-0" data-badge="ch4">✓</span>
+        </button>
+
+        <button data-tab="ch5" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg bg-tealMain/10 text-tealMain flex items-center justify-center text-xs font-bold shrink-0">5</span>
+            <span class="truncate">呼吸器病人介入策略</span>
+          </span>
+          <span class="chapter-badge hidden text-xs text-tealMain font-bold shrink-0" data-badge="ch5">✓</span>
+        </button>
+
+        <button data-tab="ch6" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg bg-tealMain/10 text-tealMain flex items-center justify-center text-xs font-bold shrink-0">6</span>
+            <span class="truncate">PICS 與長期職能重建</span>
+          </span>
+          <span class="chapter-badge hidden text-xs text-tealMain font-bold shrink-0" data-badge="ch6">✓</span>
+        </button>
+
+        <div class="pt-2 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-inkLight/70">實務與評量</div>
+
+        <button data-tab="tools" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-left">
+          <span class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-amberBg text-amberAlert flex items-center justify-center text-xs font-bold">測</span>
+            <span>臨床工具與自我測驗</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-[#E6DFD5] text-[11px] text-inkLight leading-relaxed">
+        <div class="font-semibold text-ink">陳怡倩 職能治療師</div>
+        <div>TYGH ICU OT｜個人課後複習版</div>
+      </div>
+    </aside>
+
+    <!-- ==================== Main Content Area ==================== -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-6 lg:py-8">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- ============================================================ -->
+        <!-- TAB 0: HOME (課程總覽) -->
+        <!-- ============================================================ -->
+        <section id="tab-home" class="tab-panel active space-y-8">
+          <!-- Hero Banner -->
+          <div class="rounded-3xl bg-gradient-to-br from-tealMain to-[#165257] text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-medium mb-4">
+                <span>115年度職能治療繼續教育課程</span>
+                <span>•</span>
+                <span>TYGH ICU OT</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold leading-snug mb-2">
+                職能治療師於加護病房之治療介入
+              </h2>
+              <p class="text-sage text-base sm:text-lg font-medium mb-4">
+                早期復健與功能重建的角色（Occupational Therapy in the ICU: Roles in Early Rehabilitation and Functional Recovery）
+              </p>
+              <div class="flex flex-wrap items-center gap-3 text-sm text-white/90">
+                <span class="px-3 py-1.5 rounded-xl bg-white/15">講師：陳怡倩 職能治療師</span>
+                <span class="px-3 py-1.5 rounded-xl bg-white/15">共 6 大章節 ＋ 臨床互動工具與 12 題測驗</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Core Questions -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 shadow-xs" data-searchable="Why When What How Clinical reasoning Outcome 核心提問">
+            <h3 class="text-lg font-bold text-tealMain mb-4 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-tealMain"></span>
+              課程 6 大核心提問
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div class="p-4 rounded-xl bg-paper border border-[#EBE4DA]">
+                <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Why</div>
+                <div class="text-sm font-medium mt-1">為什麼重症患者需要職能治療？</div>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#EBE4DA]">
+                <div class="text-xs font-bold text-tealMain uppercase tracking-wider">When</div>
+                <div class="text-sm font-medium mt-1">何時適合開始介入？</div>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#EBE4DA]">
+                <div class="text-xs font-bold text-tealMain uppercase tracking-wider">What</div>
+                <div class="text-sm font-medium mt-1">職能治療師應評估及介入哪些面向？</div>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#EBE4DA]">
+                <div class="text-xs font-bold text-tealMain uppercase tracking-wider">How</div>
+                <div class="text-sm font-medium mt-1">如何在生理限制、呼吸器及多重管路下執行治療？</div>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#EBE4DA]">
+                <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Clinical Reasoning</div>
+                <div class="text-sm font-medium mt-1">如何依據患者當下狀態進行臨床決策？</div>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#EBE4DA]">
+                <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Outcome</div>
+                <div class="text-sm font-medium mt-1">職能治療如何影響重症患者的功能恢復及長期職能參與？</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Core "≠" Concepts -->
+          <div class="bg-amberBg/60 rounded-2xl border border-amberAlert/30 p-6 shadow-xs" data-searchable="Early rehabilitation Early mobilization Medical stability Functional readiness Treatment time Active engagement Acceptability Intervention fidelity ADL independence Occupational recovery 五個重要觀念">
+            <h3 class="text-lg font-bold text-amberAlert mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              全日課程 5 個核心「≠」觀念（必考／臨床思維核心）
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-white/90 p-4 rounded-xl border border-amberAlert/20">
+                <div class="font-bold text-tealMain text-sm">1. Early rehabilitation ≠ Early mobilization</div>
+                <div class="text-xs text-inkLight mt-1">早期復健不等於單純早期活動（離床）。</div>
+              </div>
+              <div class="bg-white/90 p-4 rounded-xl border border-amberAlert/20">
+                <div class="font-bold text-tealMain text-sm">2. Medical stability ≠ Functional readiness</div>
+                <div class="text-xs text-inkLight mt-1">生理穩定不代表患者已具備參與所有活動的能力。</div>
+              </div>
+              <div class="bg-white/90 p-4 rounded-xl border border-amberAlert/20">
+                <div class="font-bold text-tealMain text-sm">3. Treatment time ≠ Active engagement</div>
+                <div class="text-xs text-inkLight mt-1">治療時間不等於患者實際主動參與時間。</div>
+              </div>
+              <div class="bg-white/90 p-4 rounded-xl border border-amberAlert/20">
+                <div class="font-bold text-tealMain text-sm">4. Acceptability ≠ Intervention fidelity</div>
+                <div class="text-xs text-inkLight mt-1">介入接受度不代表介入可以持續執行。</div>
+              </div>
+              <div class="bg-white/90 p-4 rounded-xl border border-amberAlert/20 md:col-span-2">
+                <div class="font-bold text-tealMain text-sm">5. ADL independence ≠ Occupational recovery</div>
+                <div class="text-xs text-inkLight mt-1">基本生活自理（BADL）獨立不代表患者已恢復原有生活角色、IADL 與社區參與。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Chapters Quick Navigation Cards -->
+          <div>
+            <h3 class="text-lg font-bold text-tealMain mb-4 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-tealMain"></span>
+              6 大章節快速導覽
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="homeChapterCards">
+              <button onclick="switchTab('ch1')" class="text-left bg-white hover:border-tealMain transition rounded-2xl border border-[#E6DFD5] p-5 shadow-xs group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sage text-tealMain">Chapter 1</span>
+                  <span class="home-status text-xs font-semibold text-inkLight" data-home-badge="ch1">未複習</span>
+                </div>
+                <h4 class="font-bold text-ink group-hover:text-tealMain transition">ICU 職能治療概論</h4>
+                <p class="text-xs text-inkLight mt-1.5 leading-relaxed">從存活導向職能恢復、PEO Model、ABCDEF Bundle、實證演進與 6 步驟臨床推理。</p>
+              </button>
+
+              <button onclick="switchTab('ch2')" class="text-left bg-white hover:border-tealMain transition rounded-2xl border border-[#E6DFD5] p-5 shadow-xs group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sage text-tealMain">Chapter 2</span>
+                  <span class="home-status text-xs font-semibold text-inkLight" data-home-badge="ch2">未複習</span>
+                </div>
+                <h4 class="font-bold text-ink group-hover:text-tealMain transition">ICU 病人評估與臨床決策</h4>
+                <p class="text-xs text-inkLight mt-1.5 leading-relaxed">Safety/Readiness/Performance、10 大藥物、檢驗值、安全警戒、管路限制、RASS 與 ICU-AW。</p>
+              </button>
+
+              <button onclick="switchTab('ch3')" class="text-left bg-white hover:border-tealMain transition rounded-2xl border border-[#E6DFD5] p-5 shadow-xs group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sage text-tealMain">Chapter 3</span>
+                  <span class="home-status text-xs font-semibold text-inkLight" data-home-badge="ch3">未複習</span>
+                </div>
+                <h4 class="font-bold text-ink group-hover:text-tealMain transition">譫妄症評估與認知復健</h4>
+                <p class="text-xs text-inkLight mt-1.5 leading-relaxed">DSM-5、低度活躍型辨識、CAM-ICU 判定公式、6 大非藥物策略與認知復健實證。</p>
+              </button>
+
+              <button onclick="switchTab('ch4')" class="text-left bg-white hover:border-tealMain transition rounded-2xl border border-[#E6DFD5] p-5 shadow-xs group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sage text-tealMain">Chapter 4</span>
+                  <span class="home-status text-xs font-semibold text-inkLight" data-home-badge="ch4">未複習</span>
+                </div>
+                <h4 class="font-bold text-ink group-hover:text-tealMain transition">早期復健與功能性職能介入</h4>
+                <p class="text-xs text-inkLight mt-1.5 leading-relaxed">Schweickert/Hua/Chung 實證、上肢階梯、梳洗 ADL 活動分級、床邊輔具與治療劑量。</p>
+              </button>
+
+              <button onclick="switchTab('ch5')" class="text-left bg-white hover:border-tealMain transition rounded-2xl border border-[#E6DFD5] p-5 shadow-xs group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sage text-tealMain">Chapter 5</span>
+                  <span class="home-status text-xs font-semibold text-inkLight" data-home-badge="ch5">未複習</span>
+                </div>
+                <h4 class="font-bold text-ink group-hover:text-tealMain transition">呼吸器病人的職能治療策略</h4>
+                <p class="text-xs text-inkLight mt-1.5 leading-relaxed">呼吸器參數、氧合 vs 通氣、不同步處理、4P 能量保存、AAC 溝通、IMT 與拔管後吞嚥。</p>
+              </button>
+
+              <button onclick="switchTab('ch6')" class="text-left bg-white hover:border-tealMain transition rounded-2xl border border-[#E6DFD5] p-5 shadow-xs group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sage text-tealMain">Chapter 6</span>
+                  <span class="home-status text-xs font-semibold text-inkLight" data-home-badge="ch6">未複習</span>
+                </div>
+                <h4 class="font-bold text-ink group-hover:text-tealMain transition">PICS 與職能治療師的角色</h4>
+                <p class="text-xs text-inkLight mt-1.5 leading-relaxed">PICS 三構面、PICS-F、ICF 連續照護、9 項轉出交班、社區再融入與評估工具。</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- 7 Learning Objectives -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 shadow-xs" data-searchable="課程總學習目標">
+            <h3 class="text-lg font-bold text-tealMain mb-4 flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-tealMain"></span>
+              7 項課程總學習目標
+            </h3>
+            <ol class="space-y-2.5 text-sm text-ink leading-relaxed list-decimal list-inside">
+              <li>理解重症疾病、加護病房環境及醫療處置對患者身體、認知、心理及職能表現的影響。</li>
+              <li>說明職能治療師於重症跨專業照護團隊中的專業角色及實證基礎。</li>
+              <li>依據重症患者的疾病狀態、生理參數、警醒程度及功能表現，建立安全且適切的評估流程。</li>
+              <li>辨識譫妄相關臨床表現，了解評估工具與非藥物介入策略。</li>
+              <li>運用活動分析、活動分級及環境調整，設計個別化、職能導向的早期復健介入。</li>
+              <li>了解機械通氣患者的特殊功能限制及床邊職能治療介入原則。</li>
+              <li>理解重症後症候群（PICS）及其對長期職能參與的影響，建立由急性重症延伸至出院後的復健照護觀念。</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: CHAPTER 1 (ICU 職能治療概論) -->
+        <!-- ============================================================ -->
+        <section id="tab-ch1" class="tab-panel space-y-6">
+          <div class="bg-sage rounded-2xl p-6 border border-tealMain/20">
+            <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Chapter 1｜建立專業價值與介入概念</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">ICU 職能治療概論：從存活導向職能恢復</h2>
+            <p class="text-sm text-inkLight mt-2">核心學習重點：理解現代重症照護如何從單純 Survival 走向全人功能恢復，掌握 PEO Model、ABCDEF Bundle 跨專業合作及「整體醫療目標導向」的臨床推理。</p>
+          </div>
+
+          <!-- 1.1 Evolution -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="重症照護演進 Survival Functional recovery Quality of life Occupational participation Community reintegration">
+            <h3 class="text-lg font-bold text-tealMain mb-4">1. 重症照護理念的演進</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-ink mb-2">傳統重症醫療目標（Survival）</div>
+                <ul class="text-sm text-inkLight space-y-1 list-disc list-inside">
+                  <li>維持生命、穩定生理狀態</li>
+                  <li>治療急性疾病、維持重要器官功能</li>
+                  <li>降低死亡率</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-sage/60 border border-tealMain/20">
+                <div class="font-bold text-tealMain mb-2">現代重症照護核心（Beyond Survival）</div>
+                <ul class="text-sm text-ink space-y-1 list-disc list-inside">
+                  <li><strong>Functional recovery</strong>（功能恢復）</li>
+                  <li><strong>Quality of life</strong>（生活品質）</li>
+                  <li><strong>Occupational participation</strong>（職能參與）</li>
+                  <li><strong>Community reintegration</strong>（社區再融入）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-4 p-3.5 rounded-xl bg-amberBg/50 border-l-4 border-amberAlert text-sm">
+              <strong>【臨床推理】</strong>重症復健的價值，不只是協助患者離開加護病床，更是協助患者重新取得生活中的自主性。
+            </div>
+          </div>
+
+          <!-- 1.2 Why ICU Needs OT -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="Sepsis ARDS MODS AKI 職能剝奪 Occupational deprivation 醫療處置">
+            <h3 class="text-lg font-bold text-tealMain mb-4">2. ICU 患者為什麼需要職能治療？（三大面向）</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="text-xs font-bold text-tealMain mb-1">A. 重症疾病本身</div>
+                <ul class="text-xs text-inkLight space-y-1 list-disc list-inside">
+                  <li>敗血症 (Sepsis)</li>
+                  <li>急性呼吸衰竭 / ARDS</li>
+                  <li>多重器官功能障礙 (MODS)</li>
+                  <li>急性腎損傷 (AKI)</li>
+                  <li>心血管不穩定 / 急性神經損傷</li>
+                  <li>全身性發炎及代謝異常</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="text-xs font-bold text-tealMain mb-1">B. 重症醫療處置限制</div>
+                <ul class="text-xs text-inkLight space-y-1 list-disc list-inside">
+                  <li>多重侵入性管路、插管呼吸器</li>
+                  <li>鎮靜與止痛藥物、神經肌肉阻斷劑</li>
+                  <li>頻繁醫療處置、睡眠中斷</li>
+                  <li>長時間臥床、身體約束</li>
+                  <li>溝通受限</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="text-xs font-bold text-tealMain mb-1">C. ICU 環境與職能剝奪</div>
+                <ul class="text-xs text-inkLight space-y-1 list-disc list-inside">
+                  <li>缺乏自然光線與時間線索</li>
+                  <li>缺少熟悉物品、自主決策與選擇</li>
+                  <li>ADL 由照護人員代勞</li>
+                  <li>失去原有興趣、習慣與社會角色</li>
+                </ul>
+                <div class="mt-2.5 p-2 rounded-lg bg-amberBg/70 text-[11px] text-ink font-medium">
+                  ⚠️ <strong>Occupational deprivation（職能剝奪）</strong>為理解生活參與受限的 OT 概念，<strong>不是</strong>疾病診斷名稱！
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.3 Interactive PEO Model -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="PEO Model Person Environment Occupation 個人因素 環境因素 職能活動">
+            <h3 class="text-lg font-bold text-tealMain mb-3">3. 從 PEO Model 理解重症患者（點擊切換構面）</h3>
+            <div class="flex gap-2 mb-4 flex-wrap">
+              <button type="button" onclick="switchPeo('person')" class="peo-btn px-4 py-2 rounded-xl text-sm font-semibold bg-tealMain text-white transition" data-peo="person">Person｜個人因素</button>
+              <button type="button" onclick="switchPeo('env')" class="peo-btn px-4 py-2 rounded-xl text-sm font-semibold bg-sage text-tealMain transition" data-peo="env">Environment｜環境因素</button>
+              <button type="button" onclick="switchPeo('occ')" class="peo-btn px-4 py-2 rounded-xl text-sm font-semibold bg-sage text-tealMain transition" data-peo="occ">Occupation｜職能活動</button>
+            </div>
+            <div id="peo-person" class="peo-content grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">身體功能</div>
+                <p class="text-inkLight">肌力、關節活動度 (ROM)、肌耐力、心肺耐力、姿勢控制、感覺及動作控制。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">認知功能</div>
+                <p class="text-inkLight">警醒程度、注意力、定向感、記憶、執行功能。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">心理功能</div>
+                <p class="text-inkLight">焦慮、恐懼、失去控制感、復健動機、自我效能。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">個人背景</div>
+                <p class="text-inkLight">病前功能、生活習慣、興趣及價值觀、家庭角色、工作角色。</p>
+              </div>
+            </div>
+            <div id="peo-env" class="peo-content hidden grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">物理環境</div>
+                <p class="text-inkLight">病床、呼吸器、監視器、管路、照明及噪音、活動空間。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">社會環境</div>
+                <p class="text-inkLight">家屬及照顧者、跨專業團隊、護病比、醫病溝通。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">制度環境</div>
+                <p class="text-inkLight">ICU 探視制度、復健照會流程、治療人力、約束管理、早期活動政策。</p>
+              </div>
+            </div>
+            <div id="peo-occ" class="peo-content hidden p-4 rounded-xl bg-paper border border-[#E6DFD5] text-sm">
+              <div class="font-bold text-tealMain mb-2">涵蓋之職能活動面向</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-white border border-[#E6DFD5]">ADL（基本日常生活活動）</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-[#E6DFD5]">IADL（工具性日常生活活動）</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-[#E6DFD5]">Rest and sleep（休息與睡眠）</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-[#E6DFD5]">Leisure（休閒）</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-[#E6DFD5]">Social participation（社會參與）</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-[#E6DFD5]">Health management（健康管理）</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-[#E6DFD5]">Work-related roles（工作相關角色）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.4 9 OT Domains & OT vs PT -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-6" data-searchable="OT PT 差異 介入面向 身體 認知 感覺 日常 溝通 心理 環境 家屬 出院準備">
+            <div>
+              <h3 class="text-lg font-bold text-tealMain mb-3">4. ICU OT 9 大介入面向（不限於上肢運動）</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>身體功能：</strong>肌力、關節活動、姿勢控制、上肢功能</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>認知功能：</strong>注意力、定向感、記憶、執行功能</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>感覺功能：</strong>適切感覺輸入、感覺環境調整</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>日常功能：</strong>梳洗、口腔清潔、穿衣、進食相關功能</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>溝通：</strong>非口語溝通、輔助溝通工具、活動選擇</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>心理調適：</strong>自主感、控制感、情緒調節及活動動機</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>環境調整：</strong>輔具、床邊空間、物品可及性</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>家屬支持：</strong>教育訓練、日常活動支持</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>出院準備：</strong>功能需求、照顧需求及復健銜接</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-ink mb-2">OT 與 PT 的差異與合作</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm border-collapse">
+                  <thead>
+                    <tr class="bg-sage text-tealMain text-left">
+                      <th class="p-3 rounded-tl-xl border-b border-[#D8E6E3]">面向</th>
+                      <th class="p-3 border-b border-[#D8E6E3]">職能治療師 (OT)</th>
+                      <th class="p-3 rounded-tr-xl border-b border-[#D8E6E3]">物理治療師 (PT)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#EFEAE2]">
+                    <tr><td class="p-3 font-semibold">專業核心</td><td class="p-3">職能表現及生活參與</td><td class="p-3">心肺功能、動作功能及活動能力</td></tr>
+                    <tr><td class="p-3 font-semibold">評估觀點</td><td class="p-3">個人、環境、活動間的關係</td><td class="p-3">心肺呼吸系統、動作系統、身體功能與活動限制</td></tr>
+                    <tr><td class="p-3 font-semibold">常見介入</td><td class="p-3">ADL、功能性認知、上肢功能、環境調整</td><td class="p-3">肌力、移位、步行、平衡、動作訓練</td></tr>
+                    <tr class="bg-paper"><td class="p-3 font-semibold">共同介入</td><td colspan="2" class="p-3 text-tealMain font-medium">早期活動、姿勢控制、耐力、功能恢復</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.5 ABCDEF Bundle Interactive -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="ICU Liberation ABCDEF Bundle SAT SBT 疼痛 譫妄 鎮靜 家屬參與">
+            <h3 class="text-lg font-bold text-tealMain mb-2">5. ICU Liberation & ABCDEF Bundle（點擊展開 OT 角色）</h3>
+            <p class="text-xs text-inkLight mb-4">OT 並非只參與 E (Early mobility)，亦可透過功能評估、活動參與、環境調整及家屬教育支持其他面向。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <details class="group rounded-xl border border-[#E6DFD5] bg-paper p-4 open:bg-sage/40 open:border-tealMain/40 transition">
+                <summary class="font-bold text-tealMain cursor-pointer flex items-center justify-between">
+                  <span>A｜疼痛評估、預防與處理</span><span class="text-xs group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-inkLight mt-2">Assess, Prevent, and Manage Pain<br/><strong class="text-ink">OT 可參與：</strong>活動中的疼痛辨識、擺位及活動調整。</p>
+              </details>
+              <details class="group rounded-xl border border-[#E6DFD5] bg-paper p-4 open:bg-sage/40 open:border-tealMain/40 transition">
+                <summary class="font-bold text-tealMain cursor-pointer flex items-center justify-between">
+                  <span>B｜自主清醒與呼吸試驗</span><span class="text-xs group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-inkLight mt-2">Both SATs and SBTs<br/><strong class="text-ink">OT 可參與：</strong>配合團隊安排適當復健時機。</p>
+              </details>
+              <details class="group rounded-xl border border-[#E6DFD5] bg-paper p-4 open:bg-sage/40 open:border-tealMain/40 transition">
+                <summary class="font-bold text-tealMain cursor-pointer flex items-center justify-between">
+                  <span>C｜止痛及鎮靜策略選擇</span><span class="text-xs group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-inkLight mt-2">Choice of Analgesia and Sedation<br/><strong class="text-ink">OT 可參與：</strong>回饋患者警醒程度及功能參與表現。</p>
+              </details>
+              <details class="group rounded-xl border border-[#E6DFD5] bg-paper p-4 open:bg-sage/40 open:border-tealMain/40 transition">
+                <summary class="font-bold text-tealMain cursor-pointer flex items-center justify-between">
+                  <span>D｜譫妄評估、預防及處理</span><span class="text-xs group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-inkLight mt-2">Delirium: Assess, Prevent, and Manage<br/><strong class="text-ink">OT 可參與：</strong>認知活動、定向、睡眠及感覺環境支持。</p>
+              </details>
+              <details class="group rounded-xl border border-[#E6DFD5] bg-paper p-4 open:bg-sage/40 open:border-tealMain/40 transition" open>
+                <summary class="font-bold text-tealMain cursor-pointer flex items-center justify-between">
+                  <span>E｜早期活動與運動</span><span class="text-xs group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-inkLight mt-2">Early Mobility and Exercise<br/><strong class="text-ink">OT 可參與：</strong>職能導向活動、ADL 及功能訓練。</p>
+              </details>
+              <details class="group rounded-xl border border-[#E6DFD5] bg-paper p-4 open:bg-sage/40 open:border-tealMain/40 transition">
+                <summary class="font-bold text-tealMain cursor-pointer flex items-center justify-between">
+                  <span>F｜家屬參與及賦能</span><span class="text-xs group-open:rotate-180 transition">▼</span>
+                </summary>
+                <p class="text-xs text-inkLight mt-2">Family Engagement and Empowerment<br/><strong class="text-ink">OT 可參與：</strong>家屬衛教、熟悉活動及支持策略。</p>
+              </details>
+            </div>
+          </div>
+
+          <!-- 1.6 Evidence Timeline -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="Affleck 1986 Schweickert 2009 Pohlman 2010 Devlin 2018 Lewis 2025 Chung 2026 Hua 2026 Bruce 2026 Jeon 2026 Lassen 2026 Astrup 2026 實證">
+            <h3 class="text-lg font-bold text-tealMain mb-4">6. ICU OT 實證發展時間軸</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Affleck et al., 1986：</strong>OT 於 ICU 介入的案例報告</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Schweickert et al., 2009：</strong>早期 PT/OT 結合鎮靜中斷經典 RCT</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Pohlman et al., 2010：</strong>呼吸器初期 PT/OT 可行性研究</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Devlin et al., 2018：</strong>重症復健及非藥物譫妄介入指引</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Lewis et al., 2025：</strong>更新對加強早期活動及復健的建議</div>
+              <div class="p-3 rounded-xl bg-sage/60 border border-tealMain/20"><strong>Chung et al., 2026：</strong>ICU 復健、認知復健、OT 及 PICS 整合指引</div>
+              <div class="p-3 rounded-xl bg-sage/60 border border-tealMain/20"><strong>Hua et al., 2026：</strong>ICU OT 功能與譫妄療效統合分析</div>
+              <div class="p-3 rounded-xl bg-sage/60 border border-tealMain/20"><strong>Bruce et al., 2026：</strong>英國 OT 人力配置及服務品質</div>
+              <div class="p-3 rounded-xl bg-sage/60 border border-tealMain/20"><strong>Jeon et al., 2026：</strong>韓國 ICU OT 實際臨床執行模式</div>
+              <div class="p-3 rounded-xl bg-sage/60 border border-tealMain/20"><strong>Lassen et al., 2026：</strong>ICU 認知復健介入類型與證據限制</div>
+              <div class="p-3 rounded-xl bg-sage/60 border border-tealMain/20"><strong>Astrup et al., 2026：</strong>認知復健接受度及介入忠實度</div>
+            </div>
+          </div>
+
+          <!-- 1.7 Clinical Reasoning & Phases & Case -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="功能障礙導向 整體醫療目標導向 臨床推理 6步驟 醫療階段 帕金森氏症 阿公">
+            <h3 class="text-lg font-bold text-tealMain">7. 核心臨床思維與 6 步驟推理路徑</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-ink mb-1">功能障礙導向 (Impairment-oriented)</div>
+                <p class="text-xs text-inkLight">疾病與臥床 → 身體及認知障礙 → 評估缺損 → 提供訓練 → 維持及改善功能。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-sage/60 border border-tealMain/20">
+                <div class="font-bold text-tealMain mb-1">整體醫療目標導向 (Medical goal-aligned)</div>
+                <p class="text-xs text-ink">現階段整體醫療目標 → 辨識治療阻礙 → 分析個案需求 → 尋找 OT 切入點 → 支持醫療歷程及職能恢復。（兩者應同時存在，非互相排斥）</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><div class="font-bold text-tealMain">Step 1</div>了解整體醫療目標</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><div class="font-bold text-tealMain">Step 2</div>辨識阻礙與需求</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><div class="font-bold text-tealMain">Step 3</div>辨識 OT 可處理問題</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><div class="font-bold text-tealMain">Step 4</div>設定 OT 目標</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><div class="font-bold text-tealMain">Step 5</div>個別化 OT 介入</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><div class="font-bold text-tealMain">Step 6</div>再評估與團隊回饋</div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-ink text-sm mb-2">不同醫療階段下的 OT 介入思維</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>1. 急性重症期：</strong>功能保護、擺位、ROM 維持、適切感官與環境支持。</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>2. 病況穩定期：</strong>警醒與認知評估、主動動作、譫妄介入、溝通、早期 ADL。</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>3. 呼吸器脫離期：</strong>辨識參與障礙、認知理解、情緒調適、溝通、能量管理。</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>4. 轉出 ICU 準備期：</strong>ADL、功能性認知、活動耐受、輔具、家屬衛教與交班。</div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>5. 功能及生活重建期：</strong>BADL、IADL、生活習慣、家庭角色與社區參與。</div>
+              </div>
+            </div>
+
+            <!-- Case Study -->
+            <div class="p-4 rounded-xl bg-amberBg/40 border border-amberAlert/30 text-sm">
+              <div class="font-bold text-amberAlert mb-1">📋 臨床案例：86 歲帕金森氏症阿公（吸入性肺炎插管）</div>
+              <p class="text-xs text-ink leading-relaxed">
+                與外看同住一樓平房，規律服藥，病前在監督下完成多數 ADL（洗澡輕量協助），重聽使用助聽器，說國語/客家話；室內免輔具、外出單拐（一年前曾跌倒，長距離用輪椅）。此次因食慾不振、進食咳嗽伴隨發燒，診斷吸入性肺炎及社區型肺炎插管入 MICU。<br/>
+                <span class="text-tealMain font-semibold">→ 推理思考：</span>需同時考量助聽器配戴、熟悉語言（客語/國語）、帕金森氏症用藥時間與動作表現、吞嚥安全與病前生活功能。
+              </p>
+            </div>
+          </div>
+
+          <!-- Take-home Message & Chapter Footer -->
+          <div class="rounded-2xl bg-tealMain text-white p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Chapter 1 Take-home Message</div>
+            <p class="text-base font-medium leading-relaxed">
+              「ICU 職能治療不是等待患者恢復功能後才開始介入，而是在重症疾病及醫療限制下，創造患者能夠安全參與生活活動的機會。」
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="switchTab('home')" class="px-4 py-2.5 rounded-xl bg-white border border-[#DDD4C8] text-sm font-medium hover:bg-sage transition">← 回到總覽</button>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleChapterDone('ch1')" data-done-btn="ch1" class="px-4 py-2.5 rounded-xl bg-sage text-tealMain font-semibold text-sm hover:bg-tealMain hover:text-white transition">標記本章已複習</button>
+              <button onclick="switchTab('ch2')" class="px-4 py-2.5 rounded-xl bg-tealMain text-white text-sm font-semibold hover:bg-tealAccent transition">下一章：Ch.2 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: CHAPTER 2 (ICU 病人評估與臨床決策) -->
+        <!-- ============================================================ -->
+        <section id="tab-ch2" class="tab-panel space-y-6">
+          <div class="bg-sage rounded-2xl p-6 border border-tealMain/20">
+            <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Chapter 2｜建立評估與安全判斷能力</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">ICU 病人評估與臨床決策</h2>
+            <p class="text-sm text-inkLight mt-2">核心學習重點：掌握 ICU 高度動態性評估原則（Safety / Readiness / Performance）、藥物與檢驗值判讀、Chung 2026 安全門檻、管路限制、RASS 與 ICU-AW。</p>
+          </div>
+
+          <!-- 2.1 Three Core Questions & 8 Steps -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="Safety Readiness Performance 接案流程 Chart review DNR">
+            <h3 class="text-lg font-bold text-tealMain">1. ICU OT 評估的三個核心問題與 8 步驟接案流程</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div class="p-4 rounded-xl bg-redBg/40 border border-redAlert/20">
+                <div class="font-bold text-redAlert">1. Safety｜是否安全？</div>
+                <p class="text-xs text-inkLight mt-1">生理穩定性、管路及醫療限制。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-amberBg/50 border border-amberAlert/25">
+                <div class="font-bold text-amberAlert">2. Readiness｜是否準備好參與？</div>
+                <p class="text-xs text-inkLight mt-1">警醒、認知、疲憊及意願。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-sage/70 border border-tealMain/25">
+                <div class="font-bold text-tealMain">3. Performance｜能夠參與什麼？</div>
+                <p class="text-xs text-inkLight mt-1">功能能力、活動需求及環境支持。</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 1 Chart review</strong><br/>病歷閱讀與治療歷程</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 2 跨專業溝通</strong><br/>與醫、護、RT 確認病況</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 3 Safety screening</strong><br/>生理穩定、限制與管路</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 4 Readiness</strong><br/>RASS、認知、疲憊與意願</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 5 Occupational profile</strong><br/>病前功能與生活角色</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 6 Functional assessment</strong><br/>身體、認知、心理與職能</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 7 Clinical reasoning</strong><br/>問題分析、目標與優先序</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Step 8 Intervention</strong><br/>介入、監測、紀錄與調整</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amberBg/50 border-l-4 border-amberAlert text-xs leading-relaxed">
+              <strong>病歷閱讀重點：</strong>
+              <span class="text-redAlert font-bold">✓ DNR 不等於禁止復健</span>，仍應依患者照護目標、意願及病況決定介入。<br/>
+              <strong>過去 24 小時 6 項警訊：</strong>血壓不穩定、新發心律不整、呼吸狀態惡化、意識改變、低血糖或代謝異常、不預期的醫療事件。
+            </div>
+          </div>
+
+          <!-- 2.2 10 ICU Medications Interactive Table -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="藥物 Sedatives Propofol Midazolam Precedex Analgesics Fentanyl NMBAs Vasopressors Levophed Corticosteroids Diuretics Anticoagulants Inotropes ASMs Antipsychotics">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-tealMain">2. ICU 常用 10 大藥物對功能影響速查表</h3>
+                <p class="text-xs text-inkLight">⚠️ 不自行調整上述藥物，而是將其納入活動安全與臨床推理。</p>
+              </div>
+              <input id="drugFilter" type="text" placeholder="篩選藥物名稱或影響..." class="px-3 py-1.5 text-sm bg-paper border border-[#DDD4C8] rounded-xl focus:outline-none focus:ring-2 focus:ring-tealAccent" />
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse" id="drugTable">
+                <thead>
+                  <tr class="bg-sage text-tealMain text-left">
+                    <th class="p-2.5 rounded-tl-xl">藥物類型</th>
+                    <th class="p-2.5">常見用藥</th>
+                    <th class="p-2.5 rounded-tr-xl">OT 需要關注的面向</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EFEAE2]" id="drugTableBody">
+                  <!-- Populated via JS for clean filtering -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2.3 Lab Data -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="檢驗數據 Lab Data Hb Platelet WBC CRP Na K BUN Creatinine Glucose Lactate pH PaCO2 PaO2">
+            <h3 class="text-lg font-bold text-tealMain mb-2">3. 常見檢驗數據（Lab Data）與 OT 關注焦點</h3>
+            <p class="text-xs text-inkLight mb-4">單一異常值不能直接決定所有復健是否可執行，應結合疾病背景與<strong>變化趨勢</strong>解讀。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Hb</strong> (♀13-16 / ♂14-18 g/dL)<br/><span class="text-inkLight">攜氧能力 → 疲憊、活動耐受、呼吸困難</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Platelet</strong> (150-400 k/µL)<br/><span class="text-inkLight">凝血功能 → 出血及組織損傷風險</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>WBC & CRP</strong> (5-11k / &lt;1.0)<br/><span class="text-inkLight">發炎感染 → 病況變化及整體耐受</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Na</strong> (135-145 mEq/L)<br/><span class="text-inkLight">電解質 → 意識、認知及神經功能</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>K</strong> (3.5-5.0 mEq/L)<br/><span class="text-inkLight">神經肌肉/心臟電生理 → 肌力、心律與安全</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>BUN & Cr</strong> (Cr: ♀0.5-1.0 / ♂0.6-1.5)<br/><span class="text-inkLight">腎功能 → 尿毒症、疲憊、認知狀態</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Blood glucose</strong> (70-110 mg/dL)<br/><span class="text-inkLight">血糖代謝 → 意識改變、活動安全</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Lactate</strong> (0.5-2.2 mmol/L)<br/><span class="text-inkLight">組織灌流 → 整體病況及變化趨勢</span></div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>pH / PaCO2 / PaO2</strong> (7.35-7.45)<br/><span class="text-inkLight">酸鹼與氣體交換 → 通氣負荷與氧合狀態</span></div>
+            </div>
+          </div>
+
+          <!-- 2.4 Safety Screening (Chung 2026) -->
+          <div class="bg-white rounded-2xl border border-redAlert/30 p-6" data-searchable="Safety Screening 生理安全 Chung 2026 PEEP FiO2 SpO2 RR SBP MAP HR 心律不整 升壓劑">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-lg font-bold text-redAlert">4. 生理安全評估：建議暫緩或停止介入參考條件</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-redBg text-redAlert font-semibold">Chung et al., 2026｜強烈建議</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs mb-4">
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>PEEP：</strong>&gt; 10 cmH₂O</div>
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>FiO₂：</strong>&gt; 0.60</div>
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>SpO₂：</strong>&lt; 90% 或降 ≥ 20%</div>
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>RR：</strong>&lt; 5 或 &gt; 35 次/分</div>
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>SBP：</strong>&lt; 90 或 &gt; 200 mmHg</div>
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>MAP：</strong>&lt; 65 或 &gt; 110 mmHg</div>
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>HR：</strong>&lt; 40 或 &gt; 130 bpm 或變 &gt; 20%</div>
+              <div class="p-3 rounded-xl bg-redBg/40 border border-redAlert/20"><strong>心律：</strong>新發或未控制心律不整</div>
+              <div class="p-3 rounded-xl bg-amberBg/60 border border-amberAlert/25"><strong>升壓劑/呼吸支持：</strong>需求劑量調升</div>
+              <div class="p-3 rounded-xl bg-amberBg/60 border border-amberAlert/25"><strong>神經/譫妄：</strong>意識下降、躁動無法安全參與</div>
+              <div class="p-3 rounded-xl bg-amberBg/60 border border-amberAlert/25"><strong>症狀：</strong>新發胸痛、頭暈、呼吸困難、劇痛</div>
+              <div class="p-3 rounded-xl bg-amberBg/60 border border-amberAlert/25"><strong>其他：</strong>管路滑脫風險、活動性出血、<strong>患者要求停止</strong></div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5] text-xs">
+              <strong class="text-tealMain">安全判斷不只看數值，也要看趨勢（6 問）：</strong>
+              Baseline（平時數值）→ Trend（改善或惡化）→ Stability（是否依賴增加支持）→ Activity Demand（活動負荷）→ Response（活動反應）→ Recovery（暫停後能否恢復）。
+            </div>
+          </div>
+
+          <!-- 2.5 ICU Lines & Tubes Filterable Cards -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="管路 ETT Tracheostomy CVC PICC A-line Chest tube EVD Lumbar drain CRRT Double Lumen Permcath ECMO IABP TTM TPM JP drain NG Foley">
+            <h3 class="text-lg font-bold text-tealMain mb-2">5. ICU 常見管路與活動限制速查（依類別篩選）</h3>
+            <p class="text-xs text-inkLight mb-3">核心原則：<strong>管路的存在 ≠ 禁止活動</strong>；活動前規劃 5 件事（移動方向、站位、設備、管路長度、人力），<strong>介入後務必確認維持原樣！</strong></p>
+            <div class="flex flex-wrap gap-2 mb-4" id="lineFilterBtns">
+              <button onclick="filterLines('all')" class="line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealMain text-white" data-cat="all">全部管路</button>
+              <button onclick="filterLines('airway')" class="line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sage text-tealMain" data-cat="airway">呼吸道</button>
+              <button onclick="filterLines('vascular')" class="line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sage text-tealMain" data-cat="vascular">血管導管</button>
+              <button onclick="filterLines('drain')" class="line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sage text-tealMain" data-cat="drain">引流管</button>
+              <button onclick="filterLines('support')" class="line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sage text-tealMain" data-cat="support">生命支持</button>
+              <button onclick="filterLines('feeding')" class="line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sage text-tealMain" data-cat="feeding">灌食與排泄</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs" id="linesGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 2.6 GCS & Interactive RASS -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-4" data-searchable="GCS RASS 警醒程度 意識評估 Jeon 2026">
+            <h3 class="text-lg font-bold text-tealMain">6. 警醒程度與意識評估（互動點擊 RASS 對照條）</h3>
+            <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5] text-xs">
+              <strong>GCS (E4 V5 M6)：</strong>睜眼 (E4自發/E3聲音/E2疼痛/E1無)｜語言 (V5定向/V4混亂/V3不當字/V2怪聲/V1無)｜動作 (M6依指令/M5定位痛/M4逃避痛/M3異常屈曲/M2異常伸直/M1無)。
+            </div>
+            <div>
+              <div class="text-xs font-bold text-ink mb-2">點擊下方 RASS 分數檢視狀態與臨床介入參考：</div>
+              <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5" id="rassBar">
+                <!-- Populated by JS -->
+              </div>
+              <div id="rassDetail" class="mt-3 p-4 rounded-xl bg-sage/60 border border-tealMain/25 text-sm">
+                <div class="font-bold text-tealMain">RASS 0｜Alert and calm（清醒且平靜）</div>
+                <p class="text-xs text-ink mt-1">Jeon (2026) 參考：-1 至 +1 適合主動認知及功能性介入。⚠️ 提醒：RASS 0 不代表沒有譫妄！</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.7 Assessment Tools & ICU-AW & Goals -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="ICU-AW CIP CIM MRC 48分 評估工具 IMS FSS-ICU CPAX COPM CFS 治療目標">
+            <div>
+              <h3 class="text-lg font-bold text-tealMain mb-2">7. ICU-AW 與常見功能評估工具</h3>
+              <div class="p-4 rounded-xl bg-amberBg/50 border border-amberAlert/30 text-xs mb-4 leading-relaxed">
+                <strong>ICU-acquired weakness (ICU-AW)：</strong>重症期間發生的廣泛性肌無力（含 CIP 多發性神經病變、CIM 肌病變或混合型）。<br/>
+                <strong>MRC sum score：</strong>評估雙側 6 組肌群（各 0–5 分，總分 60 分），<strong>&lt; 48 分</strong>為常用 ICU-AW 臨床辨識門檻。
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>警醒/意識：</strong>RASS、GCS</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>譫妄：</strong>CAM-ICU、ICDSC</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>疼痛：</strong>NRS、CPOT、BPS</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>肌力/握力：</strong>MRC、Handgrip</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>活動能力：</strong>IMS、FSS-ICU、CPAX</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>日常生活：</strong>BI、MBI、FIM</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>整體認知：</strong>MMSE、MoCA、SPMSQ</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>職能/衰弱：</strong>COPM、CFS</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-ink text-sm mb-2">目標撰寫轉化範例（從功能導向 → 職能導向）</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]">提升雙側上肢肌力 <span class="text-tealMain font-bold">→ 在前臂支持下自行完成部分洗臉活動</span></div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]">改善手部抓握 <span class="text-tealMain font-bold">→ 能夠使用適切輔具操作床邊呼叫鈴</span></div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]">改善注意力 <span class="text-tealMain font-bold">→ 在少量口語提示下持續參與單一日常活動</span></div>
+                <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]">增加心肺耐力 <span class="text-tealMain font-bold">→ 在可耐受生理負荷下完成分段自我照顧</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-tealMain text-white p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Chapter 2 Take-home Message</div>
+            <p class="text-base font-medium leading-relaxed">
+              「ICU OT 評估的目的，不只是確認患者有哪些功能缺損，更是判斷患者此時此刻可以安全參與哪些有意義的活動。」
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="switchTab('ch1')" class="px-4 py-2.5 rounded-xl bg-white border border-[#DDD4C8] text-sm font-medium hover:bg-sage transition">← 上一章：Ch.1</button>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleChapterDone('ch2')" data-done-btn="ch2" class="px-4 py-2.5 rounded-xl bg-sage text-tealMain font-semibold text-sm hover:bg-tealMain hover:text-white transition">標記本章已複習</button>
+              <button onclick="switchTab('ch3')" class="px-4 py-2.5 rounded-xl bg-tealMain text-white text-sm font-semibold hover:bg-tealAccent transition">下一章：Ch.3 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: CHAPTER 3 (譫妄症評估與認知復健) -->
+        <!-- ============================================================ -->
+        <section id="tab-ch3" class="tab-panel space-y-6">
+          <div class="bg-sage rounded-2xl p-6 border border-tealMain/20">
+            <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Chapter 3｜建立譫妄識別、監測與預防照護能力</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">譫妄症評估與認知復健</h2>
+            <p class="text-sm text-inkLight mt-2">核心學習重點：辨識急性腦功能障礙、低度活躍型譫妄、CAM-ICU 判定邏輯、6 大非藥物介入策略與最新認知復健實證。</p>
+          </div>
+
+          <!-- 3.1 Definition, DSM-5 & Subtypes -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="譫妄 Delirium DSM-5 低度活躍型 Hypoactive 過度活躍型 Hyperactive Mixed 盛行率">
+            <h3 class="text-lg font-bold text-tealMain">1. 譫妄定義、DSM-5 準則與臨床分類</h3>
+            <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] text-xs leading-relaxed">
+              <strong>DSM-5 診斷邏輯（須同時符合 A+B+C+D+E 五項）：</strong>
+              A. 注意力與覺察障礙 ＋ B. 急性發生（數小時至數天）與波動性病程 ＋ C. 至少一項額外認知障礙（記憶/定向/語言/視空間/知覺）＋ D. 排除其他神經認知障礙或昏迷 ＋ E. 具潛在生理病因證據。
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-sage/50 border border-tealMain/20">
+                <div class="font-bold text-tealMain text-sm mb-2">ICU 盛行率</div>
+                <div class="flex items-center justify-between text-xs mb-1"><span>使用呼吸器患者</span><strong class="text-redAlert">64% – 80%</strong></div>
+                <div class="w-full h-2 bg-white rounded-full mb-3"><div class="h-full bg-redAlert rounded-full" style="width:72%"></div></div>
+                <div class="flex items-center justify-between text-xs mb-1"><span>未使用呼吸器患者</span><strong class="text-amberAlert">約 48%</strong></div>
+                <div class="w-full h-2 bg-white rounded-full"><div class="h-full bg-amberAlert rounded-full" style="width:48%"></div></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-ink text-sm mb-2">3 種臨床分類比例（Thomas et al., 2011）</div>
+                <div class="space-y-2 text-xs">
+                  <div>
+                    <div class="flex justify-between"><span><strong>Hypoactive 低度活躍型</strong>（嗜睡、易被忽略）</span><strong class="text-tealMain">67.6%</strong></div>
+                    <div class="w-full h-2 bg-[#E6DFD5] rounded-full mt-1"><div class="h-full bg-tealMain rounded-full" style="width:67.6%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between"><span><strong>Mixed 混合型</strong>（不同時段交替出現）</span><strong class="text-amberAlert">31.1%</strong></div>
+                    <div class="w-full h-2 bg-[#E6DFD5] rounded-full mt-1"><div class="h-full bg-amberAlert rounded-full" style="width:31.1%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between"><span><strong>Hyperactive 過度活躍型</strong>（躁動、拉管路）</span><strong class="text-redAlert">1.4%</strong></div>
+                    <div class="w-full h-2 bg-[#E6DFD5] rounded-full mt-1"><div class="h-full bg-redAlert rounded-full" style="width:4%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.2 Differential & Risk Factors & Pathophysiology -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="失智症 憂鬱症 鎮靜 易感因子 誘發因子 MMN EEG ERP">
+            <h3 class="text-lg font-bold text-tealMain">2. 鑑別比較、風險因子與神經生理機轉</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="bg-sage text-tealMain text-left">
+                    <th class="p-2.5 rounded-tl-xl">特徵</th>
+                    <th class="p-2.5">Delirium 譫妄</th>
+                    <th class="p-2.5">Dementia 失智</th>
+                    <th class="p-2.5">Depression 憂鬱</th>
+                    <th class="p-2.5 rounded-tr-xl">Sedation 鎮靜</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EFEAE2]">
+                  <tr><td class="p-2.5 font-semibold">發生方式</td><td class="p-2.5 font-semibold text-redAlert">急性</td><td class="p-2.5">慢性、漸進</td><td class="p-2.5">非數小時發生</td><td class="p-2.5">與藥物病況相關</td></tr>
+                  <tr><td class="p-2.5 font-semibold">病程</td><td class="p-2.5 font-semibold text-redAlert">波動明顯</td><td class="p-2.5">相對持續</td><td class="p-2.5">持續存在</td><td class="p-2.5">隨藥效改變</td></tr>
+                  <tr><td class="p-2.5 font-semibold">注意力</td><td class="p-2.5 font-semibold text-redAlert">常明顯受損</td><td class="p-2.5">依嚴重度而異</td><td class="p-2.5">可能下降</td><td class="p-2.5">可受影響</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5]">
+                <strong class="text-tealMain">易感因子 (Predisposing)：</strong>高齡、病前認知障礙、神經疾病、衰弱、感覺功能障礙、多重慢性病。
+              </div>
+              <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5]">
+                <strong class="text-amberAlert">誘發因子 (Precipitating)：</strong>急性重症、感染發炎、缺氧、代謝電解質異常、藥物、疼痛、睡眠紊亂、約束、不熟悉環境。
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sage/50 border border-tealMain/20 text-xs">
+              <strong>神經生理機轉與 EEG/ERP：</strong>涉及神經發炎、神經傳導失衡、氧化壓力、腦灌流異常與睡眠週期紊亂。研究顯示譫妄期間 <strong>MMN (Mismatch Negativity) latency 延長</strong>，反映大腦神經訊息處理效率下降。
+            </div>
+          </div>
+
+          <!-- 3.3 CAM-ICU & ICDSC & Attention -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="CAM-ICU ICDSC 注意力 Focused Sustained Selective Alternating Divided 評估錯誤">
+            <h3 class="text-lg font-bold text-tealMain">3. CAM-ICU 評估公式與常見錯誤</h3>
+            <div class="p-4 rounded-xl bg-tealMain text-white text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-sage font-semibold">CAM-ICU 陽性判定公式（可使用非口語反應評估）</div>
+                <div class="text-lg font-bold mt-0.5">特徵 1 ＋ 特徵 2 ＋ (特徵 3 或 特徵 4)</div>
+              </div>
+              <div class="text-xs bg-white/15 px-3 py-2 rounded-lg">
+                1. 急性改變/波動｜2. 注意力障礙<br/>3. 警醒改變｜4. 思考組織混亂
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-redBg/40 border border-redAlert/25">
+                <div class="font-bold text-redAlert mb-1.5">⚠️ 常見評估錯誤</div>
+                <ul class="space-y-1 list-disc list-inside text-ink">
+                  <li>不能說話 → 誤判無法評估（應採非口語方式）</li>
+                  <li>RASS 0 → 誤判沒有譫妄</li>
+                  <li>定向感正確或能配合簡單指令 → 誤排譫妄</li>
+                  <li>將「無法評估 (UTA)」直接紀錄為 CAM-ICU negative</li>
+                  <li>未排除聽力、視力、語言及動作反應限制</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1.5">CAM-ICU vs. ICDSC 比較</div>
+                <p class="mb-2"><strong>CAM-ICU：</strong>結構式床邊評估，4 項核心特徵，直接評估當下狀態。</p>
+                <p><strong>ICDSC：</strong>多項臨床觀察紀錄，8 項症狀（0–8 分），<strong>≥ 4 分</strong>為陽性門檻，可整合一段照護期間觀察。</p>
+                <p class="mt-2 text-inkLight">兩者皆為譫妄篩檢工具，非完整認知評估。</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="font-bold text-ink text-xs mb-2">5 種注意力功能於 ICU 之表現</div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>Focused</strong><br/>無法集中於指令</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>Sustained</strong><br/>活動數秒即中斷</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>Selective</strong><br/>易受監測器聲音干擾</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>Alternating</strong><br/>無法在不同要求間切換</div>
+                <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>Divided</strong><br/>難同時維持姿勢與任務</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.4 6 Non-pharmacological Strategies & Evidence -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="非藥物介入 定向 感覺 眼鏡 助聽器 認知刺激 睡眠 家屬 Lassen Hua 0.44 Chung KQ8 Astrup CogHab Mindfulness">
+            <h3 class="text-lg font-bold text-tealMain">4. 譫妄非藥物介入 6 大策略（A~F）與實證</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">A. 定向感與環境支持</div>
+                時鐘日曆、清楚一致介紹人時地、使用熟悉語言。<strong>避免反覆以考試方式詢問時間地點增加挫折！</strong>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">B. 感覺功能最佳化</div>
+                確認視聽力、<strong>配戴眼鏡與助聽器</strong>、確保訊息清楚接收、避免過度或不足的環境刺激。
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">C. 認知刺激</div>
+                簡短明確指令、熟悉照片物品辨識、生活回顧、簡單問題解決、依疲憊調整時間。
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">D. 睡眠與日夜節律</div>
+                白天適切警醒活動、夜間減少非必要刺激、建立日夜線索，<strong>勿為刺激而持續打擾睡眠</strong>。
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">E. 早期活動與 ADL</div>
+                主動參與擺位、床上與床緣活動、梳洗口腔清潔、日常物品操作。
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1">F. 家屬參與</div>
+                提供病前資訊、熟悉聲音與話題、支持自主性、教導家屬辨識過度刺激與疲憊。
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-4 rounded-xl bg-sage/60 border border-tealMain/20">
+                <div class="font-bold text-tealMain mb-1">最新實證重點</div>
+                <ul class="space-y-1 list-disc list-inside">
+                  <li><strong>Hua et al. (2026)：</strong>含 OT 介入降低譫妄相對風險 <strong>56% (RR = 0.44)</strong>。</li>
+                  <li><strong>Chung et al. (2026) KQ8：</strong>條件式建議選擇性考慮為 ICU 患者提供認知復健。</li>
+                  <li><strong>Astrup et al. (2026) ICU CogHab：</strong>發展 Mindfulness（正念音訊）與 Brain Training（手冊/日曆）。</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-ink mb-1">Lassen et al. (2026) 6 種認知復健介入</div>
+                <p class="text-inkLight leading-relaxed">
+                  1) Cognitive stimulation｜2) Cognitive retraining｜3) Functional cognition（梳洗順序、生活問題解決）｜4) Cognitive compensation（日曆、提示卡）｜5) Environmental adaptation｜6) Metacognitive strategies（自我監控）。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-tealMain text-white p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Chapter 3 Take-home Message</div>
+            <p class="text-base font-medium leading-relaxed">
+              「譫妄預防及照護不是反覆詢問患者今天幾月幾日，而是辨識急性腦功能變化，透過適切的活動、環境及跨專業支持，創造患者重新與生活參與和連結的機會！」
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="switchTab('ch2')" class="px-4 py-2.5 rounded-xl bg-white border border-[#DDD4C8] text-sm font-medium hover:bg-sage transition">← 上一章：Ch.2</button>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleChapterDone('ch3')" data-done-btn="ch3" class="px-4 py-2.5 rounded-xl bg-sage text-tealMain font-semibold text-sm hover:bg-tealMain hover:text-white transition">標記本章已複習</button>
+              <button onclick="switchTab('ch4')" class="px-4 py-2.5 rounded-xl bg-tealMain text-white text-sm font-semibold hover:bg-tealAccent transition">下一章：Ch.4 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: CHAPTER 4 (早期復健與功能性職能介入) -->
+        <!-- ============================================================ -->
+        <section id="tab-ch4" class="tab-panel space-y-6">
+          <div class="bg-sage rounded-2xl p-6 border border-tealMain/20">
+            <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Chapter 4｜建立活動分析及介入設計能力</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">早期復健與功能性職能介入</h2>
+            <p class="text-sm text-inkLight mt-2">核心學習重點：區分 Early Mobilization 與 Early Rehabilitation，掌握經典與最新實證、上肢介入階梯、ADL 活動分級與治療劑量。</p>
+          </div>
+
+          <!-- 4.1 Evidence Highlights -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="Schweickert 2009 Lancet 59% 35% Hua 2026 3.90 Chung 2026 KQ1 KQ4 3天 每日兩次 AOTA">
+            <h3 class="text-lg font-bold text-tealMain">1. 早期復健關鍵實證數據</h3>
+
+            <!-- Schweickert 2009 Visual -->
+            <div class="p-4 rounded-xl bg-sage/50 border border-tealMain/25">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="font-bold text-tealMain text-sm">Schweickert et al. (2009, The Lancet RCT)｜1.5 天 vs. 7.4 天介入</div>
+                <span class="text-xs bg-white px-2.5 py-0.5 rounded-full text-tealMain font-semibold">嚴重不良事件僅 1/498 次</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                <div class="bg-white p-3 rounded-xl border border-tealMain/15">
+                  <div class="text-xs text-inkLight">出院功能獨立比例</div>
+                  <div class="text-xl font-bold text-tealMain mt-1">59% <span class="text-xs text-inkLight font-normal">vs. 35% (p=.02)</span></div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-tealMain/15">
+                  <div class="text-xs text-inkLight">ICU 譫妄天數</div>
+                  <div class="text-xl font-bold text-tealMain mt-1">2天 <span class="text-xs text-inkLight font-normal">vs. 4天 (p=.03)</span></div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-tealMain/15">
+                  <div class="text-xs text-inkLight">呼吸器使用天數</div>
+                  <div class="text-xl font-bold text-tealMain mt-1">3.4天 <span class="text-xs text-inkLight font-normal">vs. 6.1天 (p=.02)</span></div>
+                </div>
+              </div>
+              <div class="mt-3 text-xs text-ink font-medium bg-amberBg/60 p-2.5 rounded-lg">
+                💡 <strong>關鍵啟示：</strong>兩組 MRC 肌力 (p=.38) 與握力 (p=.67) <strong>無顯著差異</strong>，但功能獨立性顯著提升 → <strong>功能恢復 ≠ 單純肌力恢復！</strong>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1.5">Hua et al. (2026)｜9 RCTs, 819 人統合分析</div>
+                <ul class="space-y-1 list-disc list-inside">
+                  <li><strong>ADL 表現：</strong>SMD 0.72（顯著提升）</li>
+                  <li><strong>譫妄發生率：</strong>RR 0.44（相對風險降低 56%）</li>
+                  <li><strong>手部握力：</strong>MD +3.90 kg</li>
+                  <li><strong>呼吸器時間：</strong>SMD -0.68（顯著縮短）</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1.5">Chung et al. (2026) 臨床指引建議</div>
+                <ul class="space-y-1 list-disc list-inside">
+                  <li><strong>ICU 住院天數：</strong>MD -1.32 天</li>
+                  <li><strong>KQ1：</strong>排除不穩定後，於入 ICU 早期（多為 <strong>3 天內</strong>）提供結構化復健。</li>
+                  <li><strong>KQ4：</strong>醫療穩定、高退化風險、具參與能力、易疲勞但恢復快者，可考慮<strong>每日 ≥ 2 次</strong>復健。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.2 Upper Limb Ladder -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="PROM AAROM AROM 上肢功能 肌力">
+            <h3 class="text-lg font-bold text-tealMain mb-3">2. 上肢功能漸進介入階梯</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain">A. PROM 被動活動</div>
+                <p class="text-inkLight mt-1">維持關節活動與擺位、保護肩關節。⚠️ 無法取代主動訓練，不能視為預防所有 ICU-AW。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain">B. AAROM 主動輔助</div>
+                <p class="text-inkLight mt-1">降低抗重力需求、提供前臂或近端支持，逐步減少外在協助。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain">C. AROM 主動活動</div>
+                <p class="text-inkLight mt-1">結合功能性伸手與拿取生活物品，依疲憊安排休息，避免單純追求次數。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain">D. 肌力與動作控制</div>
+                <p class="text-inkLight mt-1">調整阻力，結合抓握捏放與肩胛對位，避免過度代償增加呼吸負荷。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.3 Interactive ADL Activity Grading -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-4" data-searchable="ADL 梳洗 Grooming Activity Grading 活動分級 Universal cuff Built-up handle Mobile arm support">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-tealMain">3. ADL 活動分級互動切換器（以洗臉／梳洗為例）</h3>
+                <p class="text-xs text-inkLight">不需一直更換活動，透過調整活動需求，使同一活動適合不同能力患者。</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-sage p-1 self-start">
+                <button type="button" onclick="setGrading('easy')" id="gradeEasyBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-tealMain text-white transition">降低活動難度</button>
+                <button type="button" onclick="setGrading('hard')" id="gradeHardBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-tealMain transition">增加活動難度</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="gradingGrid">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] text-xs">
+              <strong class="text-tealMain">常見床邊輔具：</strong>
+              Universal cuff（萬用帶，支持抓握不足）｜Built-up handle（加粗握柄）｜Mobile arm support（降低上肢抗重力需求）｜Bedside setup（調整桌面高度與物品可及性）。
+            </div>
+          </div>
+
+          <!-- 4.4 Dosage & MICU Real World Data -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-4" data-searchable="治療劑量 FITT MICU 實務佔比 ADL 80.18% 認知復健 69% Bruce Jeon">
+            <h3 class="text-lg font-bold text-tealMain">4. 治療劑量 8 構面與 TYGH MICU OT 實務佔比</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-sage text-tealMain font-semibold">Frequency 頻率</span>
+              <span class="px-3 py-1.5 rounded-lg bg-sage text-tealMain font-semibold">Intensity 強度</span>
+              <span class="px-3 py-1.5 rounded-lg bg-sage text-tealMain font-semibold">Time 時間</span>
+              <span class="px-3 py-1.5 rounded-lg bg-sage text-tealMain font-semibold">Type 類型</span>
+              <span class="px-3 py-1.5 rounded-lg bg-paper border border-[#E6DFD5] font-semibold">Active engagement 主動參與</span>
+              <span class="px-3 py-1.5 rounded-lg bg-paper border border-[#E6DFD5] font-semibold">Assistance 協助程度</span>
+              <span class="px-3 py-1.5 rounded-lg bg-paper border border-[#E6DFD5] font-semibold">Progression 進階</span>
+              <span class="px-3 py-1.5 rounded-lg bg-paper border border-[#E6DFD5] font-semibold">Tolerance 耐受度</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] space-y-2.5 text-xs">
+              <div class="font-bold text-ink">TYGH MICU OT 介入面向實務佔比（臨床分享）</div>
+              <div>
+                <div class="flex justify-between mb-1"><span>ADL 日常生活活動</span><strong>80.18%</strong></div>
+                <div class="w-full h-2 bg-[#E6DFD5] rounded-full"><div class="h-full bg-tealMain rounded-full" style="width:80.18%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Cognitive Rehabilitation 認知復健</span><strong>69.0%</strong></div>
+                <div class="w-full h-2 bg-[#E6DFD5] rounded-full"><div class="h-full bg-tealAccent rounded-full" style="width:69%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Functional Task 功能性任務</span><strong>61.11%</strong></div>
+                <div class="w-full h-2 bg-[#E6DFD5] rounded-full"><div class="h-full bg-tealAccent/85 rounded-full" style="width:61.11%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Education 衛教</span><strong>58.51%</strong></div>
+                <div class="w-full h-2 bg-[#E6DFD5] rounded-full"><div class="h-full bg-tealAccent/70 rounded-full" style="width:58.51%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Writing for Communication 書寫溝通</span><strong>43.04%</strong></div>
+                <div class="w-full h-2 bg-[#E6DFD5] rounded-full"><div class="h-full bg-amberAlert rounded-full" style="width:43.04%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-tealMain text-white p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Chapter 4 Take-home Message</div>
+            <p class="text-base font-medium leading-relaxed">
+              「活動能力是職能表現的重要基礎，但職能治療的最終目標不是讓患者做更多動作，也不是立即在 ICU 完全獨立，而是讓患者重新具備參與生活的能力。」
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="switchTab('ch3')" class="px-4 py-2.5 rounded-xl bg-white border border-[#DDD4C8] text-sm font-medium hover:bg-sage transition">← 上一章：Ch.3</button>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleChapterDone('ch4')" data-done-btn="ch4" class="px-4 py-2.5 rounded-xl bg-sage text-tealMain font-semibold text-sm hover:bg-tealMain hover:text-white transition">標記本章已複習</button>
+              <button onclick="switchTab('ch5')" class="px-4 py-2.5 rounded-xl bg-tealMain text-white text-sm font-semibold hover:bg-tealAccent transition">下一章：Ch.5 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 5: CHAPTER 5 (呼吸器病人的職能治療介入策略) -->
+        <!-- ============================================================ -->
+        <section id="tab-ch5" class="tab-panel space-y-6">
+          <div class="bg-sage rounded-2xl p-6 border border-tealMain/20">
+            <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Chapter 5｜建立複雜重症情境的臨床推理能力</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">呼吸器病人的職能治療介入策略</h2>
+            <p class="text-sm text-inkLight mt-2">核心學習重點：呼吸器參數判讀、氧合 vs 通氣、人機不同步應對、4P 能量保存、AAC 溝通、吸氣肌訓練與拔管後吞嚥安全。</p>
+          </div>
+
+          <!-- 5.1 Ventilator Parameters & Oxygenation vs Ventilation -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="呼吸器 NIV IMV FiO2 PEEP RR Vt Ve PS P-peak P-plat 氧合 通氣 Oxygenation Ventilation P/F ratio VC PC SIMV PSV">
+            <h3 class="text-lg font-bold text-tealMain">1. 呼吸器常見參數、模式與「氧合 vs. 通氣」</h3>
+            <p class="text-xs text-inkLight">NIV（非侵入性正壓通氣，如 BPAP 面罩）vs. IMV（侵入性機械通氣，經氣管內管/氣切管）。⚠️ <strong>OT 不應自行調整呼吸器設定！</strong></p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>FiO₂</strong><br/>吸入氧氣濃度（氧氣支持需求）</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>PEEP</strong><br/>吐氣末正壓（氧合與肺泡撐開）</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>RR</strong><br/>呼吸速率（活動反應）</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>Vt / Ve</strong><br/>潮氣容積 / 每分鐘通氣量</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>PS</strong><br/>壓力支持（自主呼吸輔助）</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>P-peak / P-plat</strong><br/>尖峰 / 平台氣道壓力</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>常見模式</strong><br/>VC, PC, A/C, SIMV, PSV</div>
+              <div class="p-3 rounded-xl bg-sage/60 border border-tealMain/20"><strong>P/F Ratio</strong><br/>PaO₂ ÷ FiO₂（小數）</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-4 rounded-xl bg-sage/50 border border-tealMain/20">
+                <div class="font-bold text-tealMain">Oxygenation（氧合）</div>
+                <p class="mt-1">氧氣進入血液的能力，關注 <strong>SpO₂、PaO₂</strong>。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-amberBg/50 border border-amberAlert/25">
+                <div class="font-bold text-amberAlert">Ventilation（通氣）</div>
+                <p class="mt-1">CO₂ 排除能力，關注 <strong>PaCO₂、pH、Ve</strong>。<br/>⚠️ <strong>SpO₂ 正常不代表通氣正常</strong>，仍須觀察呼吸速率與作功！</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5.2 Asynchrony & 4P Energy Conservation -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="Asynchrony 呼吸器不同步 能量保存 4P Planning Prioritizing Pacing Positioning Pohlman 2010">
+            <h3 class="text-lg font-bold text-tealMain">2. 患者與呼吸器不同步（Asynchrony）與 4P 能量保存</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-redBg/40 border border-redAlert/25">
+                <div class="font-bold text-redAlert mb-1.5">OT 可觀察之不同步現象</div>
+                <ul class="space-y-1 list-disc list-inside">
+                  <li>呼吸突然急促、明顯使用輔助呼吸肌</li>
+                  <li>呼吸節律不規則、表情痛苦焦慮</li>
+                  <li>無法持續活動、呼吸器警報、SpO₂ 異常</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1.5">發生時 5 步驟立即處置</div>
+                <ol class="space-y-1 list-decimal list-inside">
+                  <li>暫停活動</li>
+                  <li>確保姿勢與管路安全</li>
+                  <li>重新評估生命徵象與不適</li>
+                  <li>通知護理師或呼吸治療師 (RT)</li>
+                  <li>依團隊評估決定是否恢復介入</li>
+                </ol>
+              </div>
+            </div>
+
+            <div>
+              <div class="font-bold text-ink text-sm mb-2">Energy Conservation Techniques（能量保存 4P）</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-sage/50 border border-tealMain/20"><strong>Planning 計畫</strong><br/>配合醫療處置與精力安排活動</div>
+                <div class="p-3 rounded-xl bg-sage/50 border border-tealMain/20"><strong>Prioritizing 優先序</strong><br/>選擇最重要具意義的活動</div>
+                <div class="p-3 rounded-xl bg-sage/50 border border-tealMain/20"><strong>Pacing 活動節奏</strong><br/>分段執行、控制速度、適時休息</div>
+                <div class="p-3 rounded-xl bg-sage/50 border border-tealMain/20"><strong>Positioning 姿勢調整</strong><br/>提供前臂/軀幹支持，減少抗重力需求</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5] text-xs">
+              <strong>侵入性呼吸器患者 4 階段功能性活動分級（依生理反應進階，非依插管天數）：</strong>
+              ① 床上低負荷活動 → ② 支持性坐姿 ADL → ③ 床緣功能性活動 → ④ 離床及進階功能活動（坐椅/站立）。
+            </div>
+          </div>
+
+          <!-- 5.3 AAC, IMT & Post-extubation Dysphagia -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="AAC 溝通 白板 圖像板 字母板 眼神指向 IMT 吸氣肌訓練 KQ5 拔管後吞嚥障礙 KQ6 KQ7">
+            <h3 class="text-lg font-bold text-tealMain">3. 插管溝通 (AAC)、吸氣肌訓練 (IMT) 與拔管後吞嚥</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1.5">Augmentative & Alternative Communication (AAC)</div>
+                <p class="mb-2">常見工具：圖像溝通板、字母/文字板、白板書寫、眼神指向溝通。</p>
+                <p class="text-inkLight">評估重點：視聽覺、語言理解、注意力、手部動作、眼球控制、書寫能力、疲憊、姿勢與工具可及性。</p>
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain mb-1.5">IMT 吸氣肌訓練與 OT 界線</div>
+                <p class="mb-1.5"><strong>Chung (2026) KQ5：</strong>建議考慮 IMT，機械通氣時間約減少 <strong>1.92 天</strong>。</p>
+                <p class="text-inkLight">⚠️ 不宜將 OT 直接描述為具有獨立拔管療效，也不應將所有復健活動視為正式呼吸肌訓練。</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amberBg/50 border border-amberAlert/30 text-xs leading-relaxed">
+              <strong class="text-amberAlert">拔管後吞嚥障礙 (Post-extubation dysphagia)｜Chung (2026)：</strong><br/>
+              • <strong>KQ6（條件式反對）：</strong>不建議「僅依床邊吞嚥篩檢」診斷拔管後吞嚥障礙。<br/>
+              • <strong>KQ7（強烈建議）：</strong>建議對拔管後具吞嚥障礙者提供吞嚥復健。<br/>
+              • <strong>OT 進食職能：</strong>姿勢、上肢餐具操作、手口協調、耐力、步驟、輔具。⚠️ <strong>未獲准經口進食前，絕對不可自行提供食物或液體！</strong>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-tealMain text-white p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Chapter 5 Take-home Message</div>
+            <p class="text-base font-medium leading-relaxed">
+              「呼吸器並不是職能治療的絕對禁忌。治療師需要理解的是患者目前的呼吸支持需求、活動負荷及安全參與條件，並透過跨專業合作提供適切的職能介入。」
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="switchTab('ch4')" class="px-4 py-2.5 rounded-xl bg-white border border-[#DDD4C8] text-sm font-medium hover:bg-sage transition">← 上一章：Ch.4</button>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleChapterDone('ch5')" data-done-btn="ch5" class="px-4 py-2.5 rounded-xl bg-sage text-tealMain font-semibold text-sm hover:bg-tealMain hover:text-white transition">標記本章已複習</button>
+              <button onclick="switchTab('ch6')" class="px-4 py-2.5 rounded-xl bg-tealMain text-white text-sm font-semibold hover:bg-tealAccent transition">下一章：Ch.6 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 6: CHAPTER 6 (PICS 與職能治療師的角色) -->
+        <!-- ============================================================ -->
+        <section id="tab-ch6" class="tab-panel space-y-6">
+          <div class="bg-sage rounded-2xl p-6 border border-tealMain/20">
+            <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Chapter 6｜建立連續性照護觀念</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">PICS 與職能治療師的角色：從 ICU 到社區</h2>
+            <p class="text-sm text-inkLight mt-2">核心學習重點：認識重症後症候群 (PICS) 與家屬負荷 (PICS-F)、ICF 照護連續性、9 項轉出交班與社區再融入策略。</p>
+          </div>
+
+          <!-- 6.1 PICS 3 Domains & PICS-F -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="PICS PICS-F 身體 認知 心理 Pandharipande 2013 Functional Cognition 職能參與下降循環">
+            <h3 class="text-lg font-bold text-tealMain">1. 重症後症候群 (PICS) 三大構面與 PICS-F</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain text-sm mb-1.5">Physical｜身體功能</div>
+                ICU-AW、肌耐力/心肺耐力下降、ROM 受限、平衡協調差、疲憊、疼痛 → 影響洗澡、穿衣、備餐、家務與外出。
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain text-sm mb-1.5">Cognitive｜認知功能</div>
+                注意力、記憶、工作記憶、執行功能、處理速度下降。<strong>Pandharipande (2013 NEJM)：</strong>譫妄天數與長期認知障礙相關；須重視 <strong>Functional Cognition</strong>（任務規劃、問題解決、錯誤辨識、安全判斷）。
+              </div>
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5]">
+                <div class="font-bold text-tealMain text-sm mb-1.5">Psychological｜心理功能</div>
+                焦慮、憂鬱、創傷後壓力 (PTSD)。易陷入「<strong>害怕活動 → 減少參與 → 功能信心下降 → 增加挫折感</strong>」的職能參與下降循環。
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-sage/50 border border-tealMain/20 text-xs leading-relaxed">
+              <strong class="text-tealMain">PICS-Family (PICS-F) 與 OT 支持：</strong>家屬同樣面臨憂鬱、PTSD、照顧負荷與角色改變。OT 應說明患者能力、提供安全協助技巧、<strong>避免超出必要的活動代勞</strong>、教導辨識疲憊與認知問題、關注照顧者需求並連結資源。
+            </div>
+          </div>
+
+          <!-- 6.2 Continuity of Care & 9 Handover Items -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="ICF 連續性照護 交班 Premorbid function 社區再融入 Scheunemann 2026 BADL IADL 10/11 4/11">
+            <h3 class="text-lg font-bold text-tealMain">2. 連續性照護、9 項轉出交班與社區再融入</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>01 ICU</strong><br/>預防與早期介入</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>02 Acute ward</strong><br/>功能恢復與自我照顧</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>03 Post-acute rehab</strong><br/>IADL 與功能性認知</div>
+              <div class="p-3 rounded-xl bg-paper border border-[#E6DFD5]"><strong>04 Home & community</strong><br/>生活角色、工作與社交</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] text-xs">
+              <div class="font-bold text-tealMain mb-2">ICU OT 轉出交班 9 大項目（ICU 轉出不是 OT 的終點！）</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                <span>1. Premorbid function（病前功能）</span>
+                <span>2. Medical course（主要醫療歷程）</span>
+                <span>3. Current function（目前功能）</span>
+                <span>4. Cognition（認知與譫妄表現）</span>
+                <span>5. ADL performance（自我照顧）</span>
+                <span>6. Activity tolerance（活動耐受）</span>
+                <span>7. Intervention response（治療反應）</span>
+                <span>8. Patient preference（需求偏好）</span>
+                <span>9. Rehabilitation goals（後續目標）</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amberBg/50 border border-amberAlert/30 text-xs">
+              <div class="font-bold text-amberAlert mb-1">Scheunemann et al. (2026) 社區再融入質性研究</div>
+              <p class="mb-2">受訪重症存活者中，<strong>基本 ADL 獨立高達 10/11</strong>，但 <strong>IADL 獨立僅 4/11</strong> → 印證 <strong>ADL Independence ≠ Occupational Recovery</strong>！</p>
+              <p><strong>4 大支持策略：</strong>① 建立返家症狀管理 ② 建立日常生活與健康習慣 ③ 恢復重要生活角色與人際 ④ 解決物理與社會環境障礙。</p>
+            </div>
+          </div>
+
+          <!-- 6.3 Post-ICU Assessment Tools -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="評估工具 Lawton IADL EQ-5D SF-36 HADS PHQ-9 GAD-7 IES-R PCL-5 Zarit KQ15">
+            <h3 class="text-lg font-bold text-tealMain mb-3">3. 重症後職能治療評估工具（10 大面向）</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>BADL：</strong>BI, MBI</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>IADL：</strong>Lawton IADL</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>認知：</strong>MoCA, MMSE</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>職能需求：</strong>COPM</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>生活品質：</strong>EQ-5D, SF-36</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>焦慮憂鬱：</strong>HADS, PHQ-9, GAD-7</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>PTSD：</strong>IES-R, PCL-5</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>社區再融入：</strong>RNLI</div>
+              <div class="p-2.5 rounded-lg bg-paper border border-[#E6DFD5]"><strong>照顧負荷：</strong>Zarit Burden</div>
+              <div class="p-2.5 rounded-lg bg-sage/60 border border-tealMain/20"><strong>KQ15：</strong>依需求提供追蹤照護</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-tealMain text-white p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Chapter 6 Take-home Message</div>
+            <p class="text-base font-medium leading-relaxed">
+              「重症患者成功出院不代表復健已經完成。職能治療的長期價值，在於協助患者從重症存活者重新成為能夠參與自己生活的人。Beyond Survival, Toward Meaningful Living.」
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="switchTab('ch5')" class="px-4 py-2.5 rounded-xl bg-white border border-[#DDD4C8] text-sm font-medium hover:bg-sage transition">← 上一章：Ch.5</button>
+            <div class="flex items-center gap-3">
+              <button onclick="toggleChapterDone('ch6')" data-done-btn="ch6" class="px-4 py-2.5 rounded-xl bg-sage text-tealMain font-semibold text-sm hover:bg-tealMain hover:text-white transition">標記本章已複習</button>
+              <button onclick="switchTab('tools')" class="px-4 py-2.5 rounded-xl bg-amberAlert text-white text-sm font-semibold hover:opacity-90 transition">前往：臨床工具與測驗 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 7: TOOLS & QUIZ (臨床互動工具與重點測驗) -->
+        <!-- ============================================================ -->
+        <section id="tab-tools" class="tab-panel space-y-8">
+          <div class="bg-sage rounded-2xl p-6 border border-tealMain/20">
+            <div class="text-xs font-bold text-tealMain uppercase tracking-wider">Interactive Tools & Self-Assessment</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">臨床互動工具與課後重點測驗</h2>
+            <p class="text-sm text-inkLight mt-2">包含呼吸器 OT 安全檢核表、P/F Ratio 與生理安全快速檢核器，以及涵蓋全課程 6 章重點的 12 題自我測驗。</p>
+          </div>
+
+          <!-- TOOL 1: Interactive Ventilator OT Safety Checklist -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6" data-searchable="安全檢核表 Safety Checklist 介入前 介入中 介入後">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-tealMain">工具 1｜呼吸器患者 OT 安全檢核表（互動勾選）</h3>
+                <p class="text-xs text-inkLight">Mechanical Ventilation｜OT Safety Checklist（共 15 項）</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span id="checklistProgress" class="text-xs font-bold px-3 py-1 rounded-full bg-sage text-tealMain">已完成 0 / 15</span>
+                <button type="button" onclick="resetChecklist()" class="text-xs px-3 py-1.5 rounded-lg border border-[#DDD4C8] hover:bg-paper transition">一鍵重置</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs" id="checklistContainer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- TOOL 2: P/F Ratio Calculator & Physiological Safety Screener -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="P/F Ratio 計算機 生理安全檢核 Chung 2026">
+            <div>
+              <h3 class="text-lg font-bold text-tealMain">工具 2｜P/F Ratio 計算機 & 生理安全警戒快速檢核</h3>
+              <p class="text-xs text-inkLight mt-0.5">依據 Chung et al. (2026) 參考門檻即時提示。⚠️ 僅供教學複習參考，非絕對禁忌，臨床仍須結合趨勢與團隊判斷。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- P/F Calc -->
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] space-y-3">
+                <div class="font-bold text-sm text-tealMain">P/F Ratio 計算機</div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-medium mb-1">PaO₂ (mmHg)</label>
+                    <input id="calcPao2" type="number" value="90" min="20" max="600" oninput="calcPF()" class="w-full px-3 py-2 rounded-lg bg-white border border-[#DDD4C8] text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium mb-1">FiO₂ (%)</label>
+                    <input id="calcFio2" type="number" value="40" min="21" max="100" oninput="calcPF()" class="w-full px-3 py-2 rounded-lg bg-white border border-[#DDD4C8] text-sm" />
+                  </div>
+                </div>
+                <div id="pfResult" class="p-3 rounded-xl bg-sage text-tealMain text-sm font-bold">
+                  P/F Ratio = 225.0（參考：FiO₂ = 0.40）
+                </div>
+              </div>
+
+              <!-- Safety Screener -->
+              <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] space-y-3">
+                <div class="font-bold text-sm text-tealMain">生理參數安全快速檢核（Chung 2026）</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div><label class="block mb-1">SpO₂ (%)</label><input id="scSpo2" type="number" value="96" oninput="checkSafety()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD4C8]" /></div>
+                  <div><label class="block mb-1">MAP (mmHg)</label><input id="scMap" type="number" value="78" oninput="checkSafety()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD4C8]" /></div>
+                  <div><label class="block mb-1">HR (bpm)</label><input id="scHr" type="number" value="88" oninput="checkSafety()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD4C8]" /></div>
+                  <div><label class="block mb-1">RR (次/分)</label><input id="scRr" type="number" value="18" oninput="checkSafety()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD4C8]" /></div>
+                  <div><label class="block mb-1">PEEP (cmH₂O)</label><input id="scPeep" type="number" value="5" oninput="checkSafety()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD4C8]" /></div>
+                  <div><label class="block mb-1">FiO₂ (%)</label><input id="scFio2" type="number" value="40" oninput="checkSafety()" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD4C8]" /></div>
+                </div>
+                <div id="safetyResult" class="p-3 rounded-xl bg-sage text-tealMain text-xs font-semibold">
+                  ✓ 所有輸入參數均符合常規安全參考範圍。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOOL 3: 12-Question Self-Assessment Quiz -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD5] p-6 space-y-5" data-searchable="自我測驗 題庫 單選題">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-tealMain">工具 3｜課後重點自我測驗（共 12 題）</h3>
+                <p class="text-xs text-inkLight">涵蓋全課程 6 大章節核心概念與臨床迷思，作答後立即顯示解析。</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="quizScoreBadge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-sage text-tealMain">已作答 0 / 12｜得分 0</span>
+                <button type="button" onclick="toggleWrongOnly()" id="wrongFilterBtn" class="text-xs px-3 py-1.5 rounded-lg border border-[#DDD4C8] hover:bg-paper transition">僅看錯題</button>
+                <button type="button" onclick="resetQuiz()" class="text-xs px-3 py-1.5 rounded-lg border border-[#DDD4C8] hover:bg-paper transition">重新測驗</button>
+              </div>
+            </div>
+
+            <div id="quizContainer" class="space-y-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Global Footer ==================== -->
+        <footer class="mt-12 pt-6 border-t border-[#E6DFD5] text-center text-xs text-inkLight space-y-1 pb-8">
+          <div class="font-semibold text-ink">原講義出處：115年度職能治療繼續教育課程｜陳怡倩 職能治療師（TYGH ICU OT）</div>
+          <div>本網頁複習系統僅供個人課後學習與複習使用。</div>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== Application JavaScript ==================== -->
+  <script>
+    // -------------------- 1. Data Definitions --------------------
+    const DRUGS = [
+      { type: 'Sedatives 鎮靜藥物', names: 'Propofol, Midazolam (Dormicum), Dexmedetomidine (Precedex)', focus: '警醒度下降、注意力與記憶受影響、低血壓；須確認 RASS 及鎮靜深度。' },
+      { type: 'Analgesics 止痛藥物', names: 'Fentanyl, Morphine, Remifentanil, Tramadol, Acetaminophen', focus: '鴉片類可能嗜睡、呼吸抑制、噁心便祕；適切止痛有助活動參與。' },
+      { type: 'NMBAs 神經肌肉阻斷劑', names: 'Cisatracurium (Nimbex), Rocuronium (Esmeron)', focus: '主動動作消失、無法肌力評估；注意擺位，不可由動作反應判斷意識！' },
+      { type: 'Vasopressors 升壓劑', names: 'Norepinephrine (Levophed), Epinephrine, Vasopressin, Dopamine', focus: '注意血流動力穩定、末梢灌流、姿勢改變耐受度及劑量變化趨勢。' },
+      { type: 'Corticosteroids 類固醇', names: 'Hydrocortisone, Methylprednisolone, Dexamethasone', focus: '肌病變、近端肌力下降、高血糖、睡眠與情緒改變；注意累積劑量。' },
+      { type: 'Diuretics 利尿劑', names: 'Furosemide (Lasix), Bumetanide, Spironolactone', focus: '體液不足、姿勢性低血壓、電解質異常、肌無力或抽筋。' },
+      { type: 'Anticoagulants 抗凝血藥', names: 'Heparin, Enoxaparin (Clexane), Warfarin, Eliquis, Xarelto', focus: '出血、瘀青、血腫風險；避免高碰撞活動及過度局部壓迫。' },
+      { type: 'Inotropes 強心用藥', names: 'Dobutamine, Milrinone, Dopamine, Digoxin', focus: '心搏過速、心律不整、血壓波動；注意心臟負荷與 ECG 變化。' },
+      { type: 'ASMs 抗癲癇用藥', names: 'Levetiracetam (Keppra), Phenytoin, Valproate (Depakine)', focus: '嗜睡、頭暈、共濟失調、認知反應下降；注意平衡協調安全。' },
+      { type: 'Antipsychotics 抗精神病藥', names: 'Haloperidol (Haldol), Quetiapine (Seroquel), Risperidone', focus: '嗜睡、姿勢性低血壓、錐體外症狀 (EPS)、動作遲緩、QT 延長。' }
+    ];
+
+    const LINES = [
+      { cat: 'airway', name: 'ETT / Tracheostomy 氣管內管/氣切', note: '注意固定狀態、管路牽扯、頭頸姿勢及意外拔管風險。' },
+      { cat: 'vascular', name: 'CVC 中心靜脈導管', note: '確認位置與輸注內容，避免受力或中斷重要藥物輸注。' },
+      { cat: 'vascular', name: 'PICC 周邊置入中心靜脈導管', note: '避免劇烈/高負荷上肢運動、避免壓迫置入處、優先非置管側量血壓。' },
+      { cat: 'vascular', name: 'A-line 動脈導管', note: '注意穿刺處出血、壓迫與血壓波形，姿勢改變須留意量測基準。' },
+      { cat: 'drain', name: 'Chest tube 胸腔引流管', note: '引流瓶須直立且低於胸腔；不可為了活動自行夾閉；離床前確認負壓抽吸醫囑。' },
+      { cat: 'drain', name: 'EVD 腦室外引流管', note: '零點對齊耳部；姿勢改變前須與醫護確認引流高度與開關，絕不自行調整。' },
+      { cat: 'drain', name: 'Lumbar drain (LD) 腰椎引流', note: '姿勢改變影響 CSF 壓力；活動前確認醫囑與是否暫時夾閉；新發頭痛嘔吐立即停止。' },
+      { cat: 'drain', name: 'Hemovac / JP drain 手術引流', note: '妥善固定避免懸吊拉扯傷口；維持密閉負壓完整，不自行打開。' },
+      { cat: 'support', name: 'CRRT / Double Lumen / Permcath', note: '股靜脈導管不代表必須完全臥床；能否坐站須確認導管固定與團隊規範。' },
+      { cat: 'support', name: 'ECMO 葉克膜', note: '確認類型、血管通路、參數與管路受力，絕對平躺並依團隊規範安排活動。' },
+      { cat: 'support', name: 'IABP 主動脈內氣球幫浦', note: '傳統照護限制置管側髖關節屈曲及離床活動；注意出血與血腫。' },
+      { cat: 'support', name: 'TTM 目標體溫管理 (低溫機)', note: '常合併深度鎮靜與 NMBAs，期間不適合主動活動與一般認知評估。' },
+      { cat: 'support', name: 'TPM 暫時性心臟節律器', note: '股靜脈置入注意髖屈曲限制；頸/上胸置入注意頸肩動作避免導線移位。' },
+      { cat: 'feeding', name: 'NG / ND / NJ 灌食管', note: '通常不限四肢與離床；灌食時床頭抬高 30–45 度，並非所有復健皆須停灌。' },
+      { cat: 'feeding', name: 'Foley catheter 導尿管', note: '集尿袋始終低於膀胱且不可放於地面；避免牽拉扭轉彎折。' }
+    ];
+
+    const RASS_DATA = [
+      { score: '+4', label: 'Combative 具攻擊性', desc: 'Jeon (2026) 參考：+2 至 +4 建議暫緩介入，優先確保安全與團隊處理躁動原因。', color: 'bg-redAlert text-white' },
+      { score: '+3', label: 'Very agitated 非常躁動', desc: 'Jeon (2026) 參考：+2 至 +4 建議暫緩介入，注意管路拔除風險。', color: 'bg-redAlert/85 text-white' },
+      { score: '+2', label: 'Agitated 躁動', desc: 'Jeon (2026) 參考：+2 至 +4 建議暫緩介入，可評估環境減壓與團隊溝通。', color: 'bg-amberAlert text-white' },
+      { score: '+1', label: 'Restless 坐立不安', desc: 'Jeon (2026) 參考：-1 至 +1 適合主動認知及功能性介入，可提供安撫與有結構活動。', color: 'bg-amberBg text-amberAlert' },
+      { score: '0', label: 'Alert and calm 清醒且平靜', desc: 'Jeon (2026) 參考：-1 至 +1 適合主動認知及功能性介入。⚠️ 提醒：RASS 0 不代表沒有譫妄！', color: 'bg-tealMain text-white' },
+      { score: '-1', label: 'Drowsy 嗜睡 (>10秒)', desc: '可維持清醒 > 10 秒。Jeon (2026) 參考：-1 至 +1 適合主動認知及功能性介入。', color: 'bg-sage text-tealMain' },
+      { score: '-2', label: 'Light sedation 輕度鎮靜 (<10秒)', desc: '無法清醒 > 10 秒。Jeon (2026) 參考：-4 至 -2 以被動介入為主，但部分 RASS -2 仍可能短暫參與低負荷活動。', color: 'bg-[#DCE8E6] text-ink' },
+      { score: '-3', label: 'Moderate sedation 中度鎮靜', desc: 'Jeon (2026) 參考：-4 至 -2 以被動介入為主（擺位、PROM、適切感覺環境）。', color: 'bg-[#E6DFD5] text-ink' },
+      { score: '-4', label: 'Deep sedation 深度鎮靜', desc: '無法進行需主動反應之認知測試或 CAM-ICU；以擺位與保護性被動活動為主。', color: 'bg-[#D6CCC0] text-ink' },
+      { score: '-5', label: 'Unarousable 無法喚醒', desc: '無法進行主動認知測試或 CAM-ICU；以關節保護、擺位與預防併發症為主。', color: 'bg-[#C4B8A9] text-ink' }
+    ];
+
+    const GRADING_DATA = [
+      { dim: 'Posture 姿勢', easy: '半坐臥、軀幹支持', hard: '床緣坐姿、站姿' },
+      { dim: 'Upper-limb 上肢', easy: '前臂支持、近距離物品', hard: '抗重力伸手、較遠距離' },
+      { dim: 'Object 物品', easy: '輕量物品、加粗握柄', hard: '一般生活用品' },
+      { dim: 'Cognitive 認知', easy: '單一步驟、直接示範', hard: '多步驟、自行規劃' },
+      { dim: 'Assistance 協助', easy: '身體協助、口語提示', hard: '減少協助、獨立完成' },
+      { dim: 'Endurance 耐力', easy: '短時間、分段活動', hard: '較完整的活動流程' },
+      { dim: 'Environment 環境', easy: '減少干擾', hard: '適切增加真實環境需求' }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      {
+        title: 'Before｜介入前',
+        items: [
+          '確認醫療團隊同意及當日活動限制',
+          '確認生命徵象與呼吸器支持趨勢',
+          '確認氣管內管/氣切管及其他管路安全',
+          '評估 RASS、疼痛、疲憊及患者意願',
+          '規劃活動內容、協助人員及停止條件'
+        ]
+      },
+      {
+        title: 'During｜介入中',
+        items: [
+          '監測血氧、心率、呼吸及血壓反應',
+          '觀察呼吸作功、不同步及主觀呼吸困難',
+          '持續確認管路未受牽扯',
+          '依患者反應降低負荷、休息或停止',
+          '維持患者溝通及表達不適的方式'
+        ]
+      },
+      {
+        title: 'After｜介入後',
+        items: [
+          '確認患者回到安全及舒適的姿勢',
+          '確認生命徵象及呼吸反應已重新評估',
+          '與團隊確認管路及設備狀態維持原樣',
+          '紀錄活動內容、協助程度及耐受度',
+          '回饋異常反應與後續介入建議'
+        ]
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: '1. 關於加護病房中的「DNR（不施行心肺復甦術）」與職能治療介入的關係，下列敘述何者正確？',
+        opts: ['A. 簽署 DNR 即代表禁止任何復健活動', 'B. DNR 不等於禁止復健，仍應依患者照護目標、意願及病況決定介入', 'C. DNR 患者只能接受被動關節活動 (PROM)', 'D. 必須撤銷 DNR 才能照會職能治療'],
+        ans: 1,
+        exp: 'Ch.2 重點：DNR 不等於禁止復健，仍應依患者當下的照護目標、個人意願及生理病況決定適切的 OT 介入。'
+      },
+      {
+        q: '2. 關於「Occupational deprivation（職能剝奪）」在 ICU 職能治療中的定位，下列何者正確？',
+        opts: ['A. 是一種 DSM-5 正式的精神疾病診斷', 'B. 專指插管患者的肌肉無力症狀', 'C. 可作為理解 ICU 患者生活參與受限的 OT 概念，但非疾病診斷名稱', 'D. 僅發生在出院後的社區階段'],
+        ans: 2,
+        exp: 'Ch.1 重點：Occupational deprivation 是用來理解 ICU 環境導致生活參與受限的職能治療概念，並非疾病診斷名稱。'
+      },
+      {
+        q: '3. 依據 Chung et al. (2026) 生理安全參考條件，下列哪一項數值「符合」建議暫緩或停止復健介入的警戒條件？',
+        opts: ['A. SpO₂ 95%', 'B. MAP 78 mmHg', 'C. PEEP 12 cmH₂O 且 FiO₂ 0.70', 'D. HR 92 bpm'],
+        ans: 2,
+        exp: 'Ch.2 重點：Chung (2026) 建議暫緩或停止參考門檻包含 PEEP > 10 cmH₂O、FiO₂ > 0.60、SpO₂ < 90%、MAP < 65 或 > 110 等。'
+      },
+      {
+        q: '4. 針對留置胸腔引流管（Chest tube）與腦室外引流管（EVD）的患者，下列何項管路安全觀念正確？',
+        opts: ['A. 為方便離床活動，OT 可先自行夾閉 Chest tube', 'B. Chest tube 引流瓶須保持直立且低於胸腔；EVD 姿勢改變前須與醫護確認，不自行調整', 'C. EVD 只要高度低於床面即可隨意翻身', 'D. 只要有管路就絕對禁止任何床邊活動'],
+        ans: 1,
+        exp: 'Ch.2 重點：不可自行夾閉 Chest tube 或調整 EVD 高度與開關；管路存在 ≠ 禁止活動，但須嚴格遵守固定與團隊規範。'
+      },
+      {
+        q: '5. 關於 ICU 常見譫妄症（Delirium）的臨床分類，哪一種類型佔比最高（約 67.6%）且最容易被誤認為患者只是疲倦或缺乏動機？',
+        opts: ['A. 過度活躍型 (Hyperactive)', 'B. 低度活躍型 (Hypoactive)', 'C. 混合型 (Mixed)', 'D. 躁鬱型'],
+        ans: 1,
+        exp: 'Ch.3 重點：Hypoactive delirium 低度活躍型佔 67.6%，表現為嗜睡、反應遲緩、活動減少，最容易被忽略。'
+      },
+      {
+        q: '6. 使用 CAM-ICU 進行譫妄篩檢時，陽性（Positive）的判定邏輯為何？',
+        opts: ['A. 只要 RASS ≠ 0 即為陽性', 'B. 只要定向感錯誤即為陽性', 'C. 特徵 1（急性改變/波動）＋ 特徵 2（注意力障礙）＋（特徵 3 或 特徵 4）', 'D. 無法評估 (UTA) 應直接紀錄為陰性'],
+        ans: 2,
+        exp: 'Ch.3 重點：CAM-ICU 陽性公式為 1 + 2 + (3 or 4)；且 RASS 0 不代表沒有譫妄，無法評估也不能直接記為陰性。'
+      },
+      {
+        q: '7. 關於 ICU-acquired weakness (ICU-AW) 的臨床辨識，MRC sum score 滿分為 60 分，常用的臨床辨識門檻為低於幾分？',
+        opts: ['A. < 30 分', 'B. < 40 分', 'C. < 48 分', 'D. < 55 分'],
+        ans: 2,
+        exp: 'Ch.2 重點：MRC sum score 評估雙側 6 組肌群（各 0–5 分，滿分 60 分），低於 48 分為常用的 ICU-AW 臨床辨識門檻。'
+      },
+      {
+        q: '8. Schweickert et al. (2009, The Lancet) 經典研究發現早期 PT/OT 介入組出院功能獨立比例顯著較高（59% vs. 35%），但兩組的 MRC 肌力與握力卻無顯著差異。這帶給 OT 什麼核心啟示？',
+        opts: ['A. 肌力訓練在 ICU 完全沒有必要', 'B. 功能恢復 ≠ 單純肌力恢復，透過功能性任務練習仍可提升功能獨立性', 'C. 早期復健對肌力無效，因此應延後至出院再做', 'D. 只有 PT 能改善功能獨立性'],
+        ans: 1,
+        exp: 'Ch.4 重點：即使患者仍存在肌力不足，透過功能性活動與任務練習，仍有機會提升功能獨立性。'
+      },
+      {
+        q: '9. 關於「氧合（Oxygenation）」與「通氣（Ventilation）」的臨床判讀，下列何者正確？',
+        opts: ['A. 只要 SpO₂ 顯示 98%，就代表患者的通氣與呼吸作功完全正常', 'B. 氧合關注 PaCO₂，通氣關注 SpO₂', 'C. SpO₂ 正常不代表通氣一定正常，活動中仍須觀察呼吸速率、型態與呼吸作功', 'D. 發現患者與呼吸器不同步時，OT 應立即調高 FiO₂'],
+        ans: 2,
+        exp: 'Ch.5 重點：氧合看 SpO₂/PaO₂，通氣看 PaCO₂/pH/Ve；SpO₂ 正常不代表通氣正常，且 OT 不可自行調整呼吸器設定。'
+      },
+      {
+        q: '10. 針對拔管後吞嚥障礙（Post-extubation dysphagia），下列哪一項符合 Chung et al. (2026) 指引與 OT 介入原則？',
+        opts: ['A. 只要成功拔管，患者即可立即安全經口喝水', 'B. 不建議僅依床邊吞嚥篩檢診斷（KQ6）；對有吞嚥障礙者強烈建議提供吞嚥復健（KQ7）；未獲准經口進食前不可自行給食物或液體', 'C. OT 可以直接提供布丁測試吞嚥安全，不需醫囑', 'D. 拔管後不會發生吞嚥障礙'],
+        ans: 1,
+        exp: 'Ch.5 重點：拔管後不必然能安全經口進食，須遵守 KQ6/KQ7 原則及團隊飲食醫囑。'
+      },
+      {
+        q: '11. 根據 Scheunemann et al. (2026) 的質性研究，多數重症存活者基本 ADL 獨立（10/11），但 IADL 獨立僅 4/11。這印證了哪一個核心觀念？',
+        opts: ['A. Early rehabilitation ≠ Early mobilization', 'B. ADL independence ≠ Occupational recovery', 'C. Treatment time ≠ Active engagement', 'D. Medical stability ≠ Functional readiness'],
+        ans: 1,
+        exp: 'Ch.6 重點：MBI 100 分或基本生活自理獨立，不代表患者已恢復複雜的 IADL、工作、家庭角色與社區參與。'
+      },
+      {
+        q: '12. 關於譫妄的非藥物介入策略，下列哪一項做法「最不適當」？',
+        opts: ['A. 確認並協助患者配戴原有的眼鏡與助聽器', 'B. 提供時鐘、日曆與一致的定向資訊', 'C. 為了強化認知刺激，反覆以考試方式追問患者今天幾月幾日、並於夜間叫醒訓練', 'D. 邀請家屬提供熟悉話題並教導辨識疲憊反應'],
+        ans: 2,
+        exp: 'Ch.3 重點：應避免反覆以考試方式詢問時間地點增加挫折，並尊重患者夜間睡眠與日夜節律。'
+      }
+    ];
+
+    // -------------------- 2. State & LocalStorage --------------------
+    const STORAGE_KEY = 'icu_ot_review_done_v1';
+    let completedChapters = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let quizAnswers = {};
+    let showWrongOnly = false;
+
+    // -------------------- 3. Navigation & Tabs --------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-tealMain', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-ink', 'hover:bg-[#E8E2D8]');
+        } else {
+          btn.classList.remove('bg-tealMain', 'text-white', 'shadow-xs');
+          btn.classList.add('text-ink', 'hover:bg-[#E8E2D8]');
+        }
+      });
+
+      closeMobileDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile drawer controls
+    const sidebar = document.getElementById('sidebar');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      mobileBackdrop.classList.remove('hidden');
+    });
+    function closeMobileDrawer() {
+      sidebar.classList.add('-translate-x-full');
+      mobileBackdrop.classList.add('hidden');
+    }
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileDrawer);
+    mobileBackdrop.addEventListener('click', closeMobileDrawer);
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // -------------------- 4. Progress Tracking --------------------
+    function updateProgressUI() {
+      const total = 6;
+      const count = completedChapters.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progressText').textContent = `${count} / ${total} 章 (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      ['ch1','ch2','ch3','ch4','ch5','ch6'].forEach(ch => {
+        const isDone = completedChapters.includes(ch);
+        const navBadge = document.querySelector(`[data-badge="${ch}"]`);
+        if (navBadge) navBadge.classList.toggle('hidden', !isDone);
+
+        const homeBadge = document.querySelector(`[data-home-badge="${ch}"]`);
+        if (homeBadge) {
+          homeBadge.textContent = isDone ? '✓ 已複習' : '未複習';
+          homeBadge.className = isDone
+            ? 'home-status text-xs font-bold text-tealMain'
+            : 'home-status text-xs font-semibold text-inkLight';
+        }
+
+        const doneBtn = document.querySelector(`[data-done-btn="${ch}"]`);
+        if (doneBtn) {
+          doneBtn.textContent = isDone ? '✓ 本章已複習（點擊取消）' : '標記本章已複習';
+          doneBtn.className = isDone
+            ? 'px-4 py-2.5 rounded-xl bg-tealMain/15 border border-tealMain text-tealMain font-semibold text-sm transition'
+            : 'px-4 py-2.5 rounded-xl bg-sage text-tealMain font-semibold text-sm hover:bg-tealMain hover:text-white transition';
+        }
+      });
+    }
+
+    function toggleChapterDone(ch) {
+      if (completedChapters.includes(ch)) {
+        completedChapters = completedChapters.filter(c => c !== ch);
+      } else {
+        completedChapters.push(ch);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedChapters));
+      updateProgressUI();
+    }
+
+    // -------------------- 5. Global Search --------------------
+    const globalSearch = document.getElementById('globalSearch');
+    const searchResults = document.getElementById('searchResults');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    const TAB_NAMES = {
+      home: '課程總覽', ch1: 'Ch.1 概論', ch2: 'Ch.2 評估決策',
+      ch3: 'Ch.3 譫妄認知', ch4: 'Ch.4 早期復健', ch5: 'Ch.5 呼吸器',
+      ch6: 'Ch.6 PICS', tools: '工具與測驗'
+    };
+
+    globalSearch.addEventListener('input', () => {
+      const q = globalSearch.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('hidden', !q);
+      if (!q) {
+        searchResults.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      document.querySelectorAll('[data-searchable]').forEach((el, idx) => {
+        const text = (el.dataset.searchable + ' ' + el.innerText).toLowerCase();
+        if (text.includes(q)) {
+          const panel = el.closest('.tab-panel');
+          const tabId = panel ? panel.id.replace('tab-', '') : 'home';
+          const heading = el.querySelector('h3, h4')?.innerText || '相關段落';
+          if (!el.id) el.id = 'search-node-' + idx;
+          matches.push({ tabId, heading, nodeId: el.id });
+        }
+      });
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="p-3 text-xs text-inkLight text-center">找不到「${globalSearch.value}」相關內容</div>`;
+      } else {
+        searchResults.innerHTML = matches.slice(0, 8).map(m => `
+          <button type="button" onclick="jumpToSearch('${m.tabId}', '${m.nodeId}')" class="w-full text-left px-3.5 py-2.5 hover:bg-sage/60 transition flex flex-col">
+            <span class="text-[10px] font-bold text-tealMain">${TAB_NAMES[m.tabId] || ''}</span>
+            <span class="text-xs font-medium text-ink truncate">${m.heading}</span>
+          </button>
+        `).join('');
+      }
+      searchResults.classList.remove('hidden');
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      globalSearch.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchResults.classList.add('hidden');
+    });
+
+    function jumpToSearch(tabId, nodeId) {
+      switchTab(tabId);
+      searchResults.classList.add('hidden');
+      setTimeout(() => {
+        const el = document.getElementById(nodeId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('search-highlight');
+          void el.offsetWidth;
+          el.classList.add('search-highlight');
+        }
+      }, 120);
+    }
+
+    // -------------------- 6. Chapter Interactive Widgets --------------------
+    // Ch1 PEO
+    function switchPeo(key) {
+      document.querySelectorAll('.peo-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('peo-' + key).classList.remove('hidden');
+      document.querySelectorAll('.peo-btn').forEach(btn => {
+        const active = btn.dataset.peo === key;
+        btn.className = active
+          ? 'peo-btn px-4 py-2 rounded-xl text-sm font-semibold bg-tealMain text-white transition'
+          : 'peo-btn px-4 py-2 rounded-xl text-sm font-semibold bg-sage text-tealMain transition';
+      });
+    }
+
+    // Ch2 Drugs Table
+    function renderDrugs(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const body = document.getElementById('drugTableBody');
+      const list = DRUGS.filter(d => (d.type + d.names + d.focus).toLowerCase().includes(q));
+      body.innerHTML = list.map(d => `
+        <tr class="hover:bg-paper/80">
+          <td class="p-2.5 font-bold text-tealMain whitespace-nowrap">${d.type}</td>
+          <td class="p-2.5 text-inkLight">${d.names}</td>
+          <td class="p-2.5 text-ink">${d.focus}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="3" class="p-4 text-center text-inkLight">無符合藥物</td></tr>';
+    }
+    document.getElementById('drugFilter').addEventListener('input', e => renderDrugs(e.target.value));
+
+    // Ch2 Lines Filter
+    function filterLines(cat) {
+      document.querySelectorAll('.line-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealMain text-white'
+          : 'line-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sage text-tealMain';
+      });
+      const list = cat === 'all' ? LINES : LINES.filter(l => l.cat === cat);
+      document.getElementById('linesGrid').innerHTML = list.map(l => `
+        <div class="p-3.5 rounded-xl bg-paper border border-[#E6DFD5]">
+          <div class="font-bold text-tealMain mb-1">${l.name}</div>
+          <p class="text-inkLight leading-relaxed">${l.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // Ch2 RASS Bar
+    function renderRass() {
+      const bar = document.getElementById('rassBar');
+      bar.innerHTML = RASS_DATA.map((r, i) => `
+        <button type="button" onclick="selectRass(${i})" class="py-2 rounded-lg text-xs font-bold ${r.color} hover:opacity-90 transition shadow-2xs">
+          ${r.score}
+        </button>
+      `).join('');
+    }
+    function selectRass(idx) {
+      const r = RASS_DATA[idx];
+      document.getElementById('rassDetail').innerHTML = `
+        <div class="font-bold text-tealMain">RASS ${r.score}｜${r.label}</div>
+        <p class="text-xs text-ink mt-1">${r.desc}</p>
+      `;
+    }
+
+    // Ch4 Grading Switcher
+    function setGrading(mode) {
+      const easyBtn = document.getElementById('gradeEasyBtn');
+      const hardBtn = document.getElementById('gradeHardBtn');
+      if (mode === 'easy') {
+        easyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-tealMain text-white transition';
+        hardBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-tealMain transition';
+      } else {
+        hardBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-tealMain text-white transition';
+        easyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-tealMain transition';
+      }
+      document.getElementById('gradingGrid').innerHTML = GRADING_DATA.map(g => `
+        <div class="p-3.5 rounded-xl ${mode === 'easy' ? 'bg-sage/60 border-tealMain/25' : 'bg-amberBg/50 border-amberAlert/25'} border">
+          <div class="font-bold text-ink mb-1">${g.dim}</div>
+          <div class="text-tealMain font-semibold">${mode === 'easy' ? g.easy : g.hard}</div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------- 7. Tools & Quiz --------------------
+    // Tool 1: Checklist
+    function renderChecklist() {
+      let idCounter = 0;
+      document.getElementById('checklistContainer').innerHTML = CHECKLIST_GROUPS.map(g => `
+        <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] space-y-2.5">
+          <div class="font-bold text-tealMain text-sm">${g.title}</div>
+          ${g.items.map(item => {
+            const cid = 'chk-' + (idCounter++);
+            return `
+              <label for="${cid}" class="flex items-start gap-2 cursor-pointer select-none">
+                <input id="${cid}" type="checkbox" onchange="updateChecklistCount()" class="mt-0.5 rounded accent-tealMain w-4 h-4 shrink-0" />
+                <span class="text-ink leading-snug">${item}</span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+    function updateChecklistCount() {
+      const total = document.querySelectorAll('#checklistContainer input[type="checkbox"]').length;
+      const checked = document.querySelectorAll('#checklistContainer input[type="checkbox"]:checked').length;
+      document.getElementById('checklistProgress').textContent = `已完成 ${checked} / ${total}`;
+    }
+    function resetChecklist() {
+      document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach(cb => cb.checked = false);
+      updateChecklistCount();
+    }
+
+    // Tool 2: P/F & Safety
+    function calcPF() {
+      const pao2 = parseFloat(document.getElementById('calcPao2').value);
+      const fio2Pct = parseFloat(document.getElementById('calcFio2').value);
+      const el = document.getElementById('pfResult');
+      if (!pao2 || !fio2Pct || fio2Pct <= 0) {
+        el.textContent = '請輸入有效數值';
+        return;
+      }
+      const fio2 = fio2Pct / 100;
+      const pf = (pao2 / fio2).toFixed(1);
+      let note = '氧合狀態相對穩定';
+      if (pf < 100) note = '重度氧合障礙參考區間 (<100)';
+      else if (pf < 200) note = '中度氧合障礙參考區間 (100–200)';
+      else if (pf < 300) note = '輕度氧合障礙參考區間 (200–300)';
+      el.textContent = `P/F Ratio = ${pf}（FiO₂ = ${fio2.toFixed(2)}｜${note}）`;
+    }
+
+    function checkSafety() {
+      const spo2 = parseFloat(document.getElementById('scSpo2').value);
+      const map = parseFloat(document.getElementById('scMap').value);
+      const hr = parseFloat(document.getElementById('scHr').value);
+      const rr = parseFloat(document.getElementById('scRr').value);
+      const peep = parseFloat(document.getElementById('scPeep').value);
+      const fio2 = parseFloat(document.getElementById('scFio2').value);
+
+      const alerts = [];
+      if (spo2 < 90) alerts.push('SpO₂ < 90%');
+      if (map < 65 || map > 110) alerts.push('MAP < 65 或 > 110 mmHg');
+      if (hr < 40 || hr > 130) alerts.push('HR < 40 或 > 130 bpm');
+      if (rr < 5 || rr > 35) alerts.push('RR < 5 或 > 35 次/分');
+      if (peep > 10) alerts.push('PEEP > 10 cmH₂O');
+      if (fio2 > 60) alerts.push('FiO₂ > 60%');
+
+      const box = document.getElementById('safetyResult');
+      if (alerts.length === 0) {
+        box.className = 'p-3 rounded-xl bg-sage text-tealMain text-xs font-semibold';
+        box.textContent = '✓ 所有輸入參數均符合 Chung (2026) 常規安全參考範圍。';
+      } else {
+        box.className = 'p-3 rounded-xl bg-redBg text-redAlert text-xs font-semibold';
+        box.textContent = '⚠️ 觸及建議暫緩／與團隊確認門檻：' + alerts.join('、');
+      }
+    }
+
+    // Tool 3: Quiz
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const items = QUIZ_DATA.map((item, idx) => ({ item, idx })).filter(({ item, idx }) => {
+        if (!showWrongOnly) return true;
+        return quizAnswers[idx] !== undefined && quizAnswers[idx] !== item.ans;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-inkLight bg-paper rounded-xl">目前沒有錯題！</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(({ item, idx }) => {
+        const chosen = quizAnswers[idx];
+        const answered = chosen !== undefined;
+        return `
+          <div class="p-4 rounded-xl bg-paper border border-[#E6DFD5] space-y-2.5">
+            <div class="font-bold text-sm text-ink leading-relaxed">${item.q}</div>
+            <div class="space-y-1.5">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'bg-white border-[#DDD4C8] hover:border-tealMain text-ink';
+                if (answered) {
+                  if (oIdx === item.ans) cls = 'bg-sage border-tealMain text-tealMain font-semibold';
+                  else if (oIdx === chosen) cls = 'bg-redBg border-redAlert text-redAlert font-semibold';
+                  else cls = 'bg-white/60 border-[#E6DFD5] text-inkLight';
+                }
+                return `
+                  <button type="button" onclick="answerQuiz(${idx}, ${oIdx})" class="w-full text-left px-3.5 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-3 rounded-lg text-xs ${chosen === item.ans ? 'bg-sage/70 text-tealMain' : 'bg-amberBg/70 text-ink'}">
+                <strong>${chosen === item.ans ? '✓ 答對了！' : '✕ 答錯了！'}</strong> ${item.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      quizAnswers[qIdx] = optIdx;
+      updateQuizScore();
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const answeredCount = Object.keys(quizAnswers).length;
+      let correct = 0;
+      Object.entries(quizAnswers).forEach(([k, v]) => {
+        if (QUIZ_DATA[k].ans === v) correct++;
+      });
+      document.getElementById('quizScoreBadge').textContent = `已作答 ${answeredCount} / ${QUIZ_DATA.length}｜得分 ${correct}`;
+    }
+
+    function toggleWrongOnly() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById('wrongFilterBtn');
+      btn.className = showWrongOnly
+        ? 'text-xs px-3 py-1.5 rounded-lg bg-redAlert text-white font-semibold transition'
+        : 'text-xs px-3 py-1.5 rounded-lg border border-[#DDD4C8] hover:bg-paper transition';
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      showWrongOnly = false;
+      document.getElementById('wrongFilterBtn').className = 'text-xs px-3 py-1.5 rounded-lg border border-[#DDD4C8] hover:bg-paper transition';
+      updateQuizScore();
+      renderQuiz();
+    }
+
+    // -------------------- 8. Init --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('home');
+      updateProgressUI();
+      renderDrugs();
+      filterLines('all');
+      renderRass();
+      setGrading('easy');
+      renderChecklist();
+      calcPF();
+      checkSafety();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
